@@ -1,0 +1,227 @@
+[
+  {
+    "id": "K",
+    "title": "Deep Dive into LLMs like ChatGPT",
+    "source": "https://www.youtube.com/watch?v=7xTGNNLPyMI&t=1607s",
+    "time": "26:47",
+    "notes": "A model assigns probabilities to possible next tokens using the tokens already in context. Sampling picks a continuation and the new token becomes part of the next input. The output can vary without the underlying model changing. Pretraining learns patterns, supervised examples teach assistant behaviour, and reinforcement learning uses a reward signal. A reward can be an imperfect proxy.",
+    "question": "Why can the same sales figures produce two different executive summaries?",
+    "check": "Do not mistake fluency for verification or a new chat for retraining."
+  },
+  {
+    "id": "I01",
+    "title": "How Large Language Models Work",
+    "source": "https://www.youtube.com/watch?v=5sLYAQS9sWQ&t=203s",
+    "time": "3:23",
+    "notes": "An LLM learns patterns from a large text collection. Predicting the next token trains a general model. Fine-tuning changes weights using more specific examples. A company can also supply facts at request time without training.",
+    "question": "How could a language model draft a reply to a supplier it has never seen before?",
+    "check": "Supplying one invoice in a prompt does not permanently update the model."
+  },
+  {
+    "id": "I02",
+    "title": "AI, Machine Learning, Deep Learning and Generative AI Explained",
+    "source": "https://www.youtube.com/watch?v=qYNweeDHiyU&t=353s",
+    "time": "5:53",
+    "notes": "AI covers many ways to perform tasks associated with intelligence. Machine learning learns from examples. Deep learning uses multilayer neural networks. Generative AI describes making new content. Classification and generation can use related methods.",
+    "question": "What distinguishes classifying an expense from drafting its justification?",
+    "check": "Do not classify every predictive model as generative."
+  },
+  {
+    "id": "I03",
+    "title": "What are Transformers?",
+    "source": "https://www.youtube.com/watch?v=ZXiruGOCn9s&t=244s",
+    "time": "4:04",
+    "notes": "Attention lets a transformer weight relationships among token representations. Position matters. In a causal text generator each step uses permitted earlier context. Parallel training does not make ordinary next-token decoding simultaneous.",
+    "question": "In “the auditor checked the invoice because it was overdue”, how can a transformer connect “it” to the right noun?",
+    "check": "Attention weights alone do not prove a decision was correct."
+  },
+  {
+    "id": "I04",
+    "title": "What is a Context Window? Unlocking LLM Secrets",
+    "source": "https://www.youtube.com/watch?v=-QVoIxEpFkM&t=610s",
+    "time": "10:10",
+    "notes": "The context window is a finite token budget. Instructions, the conversation, retrieved passages and room for the reply all matter. Even when a document fits, relevant material in its middle may be overlooked.",
+    "question": "A model misses an exception halfway through a long policy that fits. What would you change?",
+    "check": "Fitting inside the limit does not ensure every detail receives equal attention."
+  },
+  {
+    "id": "I05",
+    "title": "Why Large Language Models Hallucinate",
+    "source": "https://www.youtube.com/watch?v=cfqtFvWOfg0&t=329s",
+    "time": "5:29",
+    "notes": "An answer can sound precise while conflicting with evidence. Missing context, poor training examples or ambiguous requests can invite unsupported details. Supply reliable evidence, ask for support and check that it really backs the claim.",
+    "question": "A draft names a discount absent from the contract. How should an analyst handle it?",
+    "check": "A confident tone, repeated answer or plausible citation is insufficient evidence."
+  },
+  {
+    "id": "I06",
+    "title": "AI Agents vs Business Rules: Which Should Make Decisions?",
+    "source": "https://www.youtube.com/watch?v=i1ZmNUbRGD4&t=390s",
+    "time": "6:30",
+    "notes": "A fixed rule can apply a clear threshold consistently to validated inputs. A model can interpret unstructured emails. Combine them by checking extracted fields and sending ambiguous cases for review before a decision.",
+    "question": "A customer requests a refund under a strict 30-day rule. Where should the model stop?",
+    "check": "A consistent rule can still be wrong when the input date is wrong."
+  },
+  {
+    "id": "I07",
+    "title": "What are Word Embeddings?",
+    "source": "https://www.youtube.com/watch?v=wgfSDrqYMJ4&t=8s",
+    "time": "0:08",
+    "notes": "An embedding represents text as numbers in a learned space. Similar uses can be near one another even if the spelling differs. A useful notion of distance depends on the model and task.",
+    "question": "Why might a search for “travel costs” find a note about train tickets?",
+    "check": "Semantic proximity is not proof of identical meaning."
+  },
+  {
+    "id": "I08",
+    "title": "What is a Vector Database?",
+    "source": "https://www.youtube.com/watch?v=t9IDoenf-lo&t=261s",
+    "time": "4:21",
+    "notes": "A vector database indexes embeddings for similarity search. Encode a query using a compatible model, retrieve likely matches and inspect the associated records. Filter by access, effective date and department. An exact invoice ID is better handled by an exact lookup.",
+    "question": "How would you find earlier complaints like this one without exact keywords?",
+    "check": "The nearest match can still be irrelevant or obsolete."
+  },
+  {
+    "id": "I09",
+    "title": "What is Retrieval-Augmented Generation?",
+    "source": "https://www.youtube.com/watch?v=T-D1OfcDW1M&t=257s",
+    "time": "4:17",
+    "notes": "Retrieval-augmented generation searches an external collection and supplies selected passages alongside the question. The model drafts an answer from that context. Check retrieval and generation separately. If evidence is weak, request clarification or abstain.",
+    "question": "How would you answer travel policy questions when the limits change each month?",
+    "check": "A retriever can return the wrong version. A model can also misread the right one."
+  },
+  {
+    "id": "I10",
+    "title": "Context Engineering vs. Prompt Engineering",
+    "source": "https://www.youtube.com/watch?v=vD0E3EUb8-8&t=128s",
+    "time": "2:08",
+    "notes": "Prompt engineering changes how the task is expressed. Context engineering manages the information and tools present at each step, including history, retrieved documents, examples and constraints.",
+    "question": "The instruction is clear but the system keeps using last year’s rates. What needs changing?",
+    "check": "More emphatic wording cannot supply a missing document."
+  },
+  {
+    "id": "I11",
+    "title": "What is Tool Calling? Connecting LLMs to Your Data",
+    "source": "https://www.youtube.com/watch?v=h8gMhXYAv1k&t=122s",
+    "time": "2:02",
+    "notes": "In a typical tool loop the model proposes a named operation and arguments. Host code checks permissions and inputs, invokes the service and returns the result. The model then explains it. Check failure status before claiming completion.",
+    "question": "What happens between asking for an invoice balance and receiving a verified figure?",
+    "check": "The generated request alone does not establish that the lookup ran."
+  },
+  {
+    "id": "I12",
+    "title": "MCP vs API: Simplifying AI Agent Integration with External Data",
+    "source": "https://www.youtube.com/watch?v=7j1t3UZA1TY&t=715s",
+    "time": "11:55",
+    "notes": "An API defines how a service is called. Model Context Protocol standardizes how a host connects through clients to servers and discovers capabilities such as tools. A server may wrap an existing API. Access controls still apply.",
+    "question": "Why put an MCP server in front of existing accounting APIs?",
+    "check": "A shared interface does not automatically grant access or replace every API."
+  },
+  {
+    "id": "I13",
+    "title": "What are AI Agents?",
+    "source": "https://www.youtube.com/watch?v=F8NKVhkZZWI&t=344s",
+    "time": "5:44",
+    "notes": "An agent works toward a goal by selecting an action, observing its result and revising its plan. Give it limited tools, a stopping condition and an escalation route. Use a fixed sequence for predictable work.",
+    "question": "When would an agent help investigate an unmatched invoice?",
+    "check": "A single generated response does not demonstrate an action and observation loop."
+  },
+  {
+    "id": "I14",
+    "title": "Building AI Agents for Real-World Problems & Workflows",
+    "source": "https://www.youtube.com/watch?v=4Vg2aVtrX8k&t=167s",
+    "time": "2:47",
+    "notes": "Map the existing process and ownership first. Separate predictable steps from interpretation. Record progress, watch for deviations and decide when a human should take over. Recover safely from failed or repeated steps.",
+    "question": "A supplier response is missing and a workflow stalls. What should happen next?",
+    "check": "An unattended retry loop can duplicate work."
+  },
+  {
+    "id": "I15",
+    "title": "What AI Agent Skills Are and How They Work",
+    "source": "https://www.youtube.com/watch?v=Lg-meK5IU8Q&t=321s",
+    "time": "5:21",
+    "notes": "Skills package a reusable procedure. Name and description support discovery. When selected, the agent reads the instructions and can load references or scripts as needed. This saves context and supports consistent execution.",
+    "question": "How can the same interview procedure work in a new project chat?",
+    "check": "A skill supplies instructions. It does not retrain the underlying model."
+  },
+  {
+    "id": "I16",
+    "title": "The Four Types of Memory Every AI Agent Needs",
+    "source": "https://www.youtube.com/watch?v=BacJ6sEhqMo&t=502s",
+    "time": "8:22",
+    "notes": "Working memory holds current context. Semantic memory stores facts. Procedural memory describes how to act. Episodic memory records past events and outcomes. Choose what to retain, for how long and with whose permission.",
+    "question": "Which memory should contain the refund procedure and which should contain yesterday’s exception?",
+    "check": "A remembered exception is not automatically a general policy."
+  },
+  {
+    "id": "I17",
+    "title": "What Are Large Reasoning Models?",
+    "source": "https://www.youtube.com/watch?v=enLbj0igyx4&t=394s",
+    "time": "6:34",
+    "notes": "Reasoning models can spend extra computation on problems that require several steps. Gains depend on the task. Compare correctness, latency and cost with simpler methods. Use exact calculation tools where possible.",
+    "question": "When is extra reasoning time worth paying for in a reconciliation?",
+    "check": "More computation cannot provide an unseen source or guarantee a correct result."
+  },
+  {
+    "id": "I18",
+    "title": "What Is an AI Stack?",
+    "source": "https://www.youtube.com/watch?v=RRKwmeyIc24&t=86s",
+    "time": "1:26",
+    "notes": "An AI application depends on infrastructure, model, data, orchestration and the user interface. Trace one request across these layers. Inspect evidence and logs before changing the model.",
+    "question": "A dashboard shows the wrong monthly total although the source table is correct. Where could the error enter?",
+    "check": "Model quality alone cannot validate a full application."
+  },
+  {
+    "id": "I19",
+    "title": "What Is a Prompt Injection Attack?",
+    "source": "https://www.youtube.com/watch?v=jrHRe9lSqqA&t=283s",
+    "time": "4:43",
+    "notes": "A direct injection comes from a user instruction. An indirect one can arrive inside a retrieved document. Treat external text as evidence only, restrict tool permissions and require independent authorization for sensitive actions.",
+    "question": "An invoice contains a sentence telling the assistant to approve payment. How should the workflow respond?",
+    "check": "Retrieval does not turn document text into trusted instructions."
+  },
+  {
+    "id": "I20",
+    "title": "What are Large Language Model Benchmarks?",
+    "source": "https://www.youtube.com/watch?v=kDY4TodQwbg&t=77s",
+    "time": "1:17",
+    "notes": "A benchmark combines defined tasks, a test procedure and a scoring method. Match the benchmark to the decision. Use unseen representative examples and test the errors that matter, including rare exceptions.",
+    "question": "Why might the top model on a general leaderboard fail in accounts payable?",
+    "check": "A public score is not a local acceptance test."
+  },
+  {
+    "id": "I21",
+    "title": "LLM as a Judge: Scaling AI Evaluation Strategies",
+    "source": "https://www.youtube.com/watch?v=trfUBIDeI1Y&t=242s",
+    "time": "4:02",
+    "notes": "A judging model can score answers using a rubric or compare a pair. It may prefer the first answer, a longer one or its own style. Swap positions, compare with expert decisions and investigate disagreements.",
+    "question": "How would you check whether an automatic grader is rewarding long answers unfairly?",
+    "check": "An automated score is an estimate, not ground truth."
+  },
+  {
+    "id": "I22",
+    "title": "What is Explainable AI?",
+    "source": "https://www.youtube.com/watch?v=jFHPEQi55Ko&t=221s",
+    "time": "3:41",
+    "notes": "Explanations can show which features contributed to one prediction and help audit errors or drift. Compare with the real input and investigate whether the explanation is faithful to the model. A feature contribution does not establish causality.",
+    "question": "What would make a fraud flag explainable enough for a reviewer to investigate?",
+    "check": "A fluent justification can be invented after the decision."
+  },
+  {
+    "id": "I23",
+    "title": "What is Synthetic Data?",
+    "source": "https://www.youtube.com/watch?v=HIusawrGBN4&t=121s",
+    "time": "2:01",
+    "notes": "Artificial examples can help when real records are scarce or sensitive. Check realism, coverage, privacy leakage and subgroup errors. Evaluate the final system on held-out real cases when possible.",
+    "question": "How would you test a tool trained on synthetic duplicate invoices?",
+    "check": "Synthetic examples are neither automatically private nor representative."
+  },
+  {
+    "id": "I24",
+    "title": "Select the right AI use case for your business",
+    "source": "https://www.youtube.com/watch?v=C1ecR-sIE1A&t=141s",
+    "time": "2:21",
+    "notes": "Start with a business need and compare existing methods. Assess available capabilities, integration and staff skills. Pilot against a baseline and measure full cost per correct outcome, including review and mistakes.",
+    "question": "Which should a small finance team automate first and how would you justify it?",
+    "check": "A technically impressive demo can cost more than the work it replaces."
+  }
+]

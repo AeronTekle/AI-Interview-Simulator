@@ -1,0 +1,5 @@
+knowledge/transcripts/
+practice/
+.env*
+.DS_Store
+__pycache__/

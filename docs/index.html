@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>First Round | AI job interview</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><nav><strong><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#074938"/><path d="M8 19h3m4-6v12m5-17v22m5-17v12m4-6h1" stroke="#c2fb99" stroke-width="3" stroke-linecap="round"/></svg>First Round</strong>
+<button class="subtle" id="settings"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></g></svg>AI settings</button></nav></header>
+<main>
+<section class="hero">
+<svg id="wave" viewBox="0 0 400 205" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
+<div><span class="over">Junior business analyst</span>
+<h1>AI job interview</h1>
+<p>Answer two questions in your own words.<br>Get feedback after your second answer.</p></div>
+</section>
+<section class="panel" id="panel">
+<div class="progress"><span id="step">Question 1 of 2</span><div aria-hidden="true"><i></i><i id="bar"></i></div></div>
+<form id="answerForm">
+<h2 id="question" tabindex="-1"></h2>
+<label for="answer">Your answer</label>
+<textarea id="answer" placeholder="Type your answer here…" maxlength="2000" rows="5" required></textarea>
+<div class="actions"><span id="count">0 / 2,000</span><button class="primary" id="submit" disabled>Next question</button></div>
+</form>
+<div id="review" hidden>
+<h2 tabindex="-1" id="resultTitle">Your feedback</h2>
+<div id="summary"></div>
+<p id="source"></p>
+<details><summary>Review your answers</summary><div id="history"></div></details>
+<div class="actions"><button id="restart" class="subtle">Practise again</button><button class="primary" id="download">Save transcript</button></div>
+</div>
+<p id="status" role="status" hidden></p>
+</section>
+<footer><span id="engine">Checking AI availability…</span><span>Use fictional business details.</span></footer>
+</main>
+<dialog id="config" aria-labelledby="dialogTitle">
+<div class="actions"><h2 id="dialogTitle">AI feedback</h2><button aria-label="Close" id="close" class="subtle">×</button></div>
+<p id="explain">Choose how to review your answers. You can change this before submitting.</p>
+<label for="mode">Model connection</label>
+<select id="mode"><option value="device">Chrome on-device AI</option><option value="cloud">Gemini 3.1 Flash-Lite API</option></select>
+<div id="cloud" hidden>
+<label for="key">Your Gemini API key</label>
+<input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="Enter your own key">
+<p>One request sends both answers to Google for feedback. Your quota or charges may apply. The key stays in this tab until you close or reload it and goes only to Google. <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio</a></p>
+</div>
+<p id="device">Chrome runs the model on this device. The first use may require a model download.</p>
+<p id="warning" role="alert" hidden></p>
+<button id="apply" class="primary">Use this model</button>
+</dialog>
+</body></html>
