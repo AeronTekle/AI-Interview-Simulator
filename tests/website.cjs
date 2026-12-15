@@ -4,7 +4,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,'../docs',f),'utf8');
 const item=()=>({value:'',options:[{}],children:[],append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},click(){},focus(){},scrollIntoView(){},setAttribute(){},showModal(){this.open=true},close(){this.open=false}});
 const html=read('index.html'),ui=Object.fromEntries([...html.matchAll(/id="(.*?)"/g)].map(m=>[m[1],item()]));
 const result={strengths:'credit',gaps:'omission',corrections:'actual error',review:'exercise'};
-const document={getElementById:id=>ui[id],createElement:item,createElementNS:item,querySelector:item};
+const document={getElementById:id=>ui[id],createElement:item,createElementNS:item,querySelectorAll:()=>[item(),item()]};
 let requests=[],fail=true,localCalls=0,cleanup=0,download;
 const context=vm.createContext({document,window:{},AbortSignal,Blob,URL:{createObjectURL(b){download=b;return 'blob:test'}},setTimeout(){},
   fetch:async(url,params)=>{
@@ -29,7 +29,7 @@ const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
   assert.equal(ui.review.hidden,false);assert.equal(ui.summary.children.length,8);
   ui.download.onclick();const t=await download.text();
   assert.ok(!t.includes(ui.key.value));assert.ok(t.indexOf('first answer')<t.indexOf('second answer'));
-  assert.ok(t.includes('actual error')&&t.includes('What to review'));
+  assert.ok(t.includes('Answer guide')&&t.includes('actual error')&&t.includes('What to review'));
   context.window.LanguageModel={availability:async()=>'available',create:async()=>({
     prompt:async(input,opts)=>{assert.equal(opts.responseConstraint.required.length,4);localCalls++;return JSON.stringify(result)},
     destroy(){cleanup++}})};
