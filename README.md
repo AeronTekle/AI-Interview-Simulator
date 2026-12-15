@@ -32,9 +32,11 @@ Request a setting by name or let the interviewer choose. To inspect evidence out
 
 ## Website
 
-Open the [live interview](https://aerontekle.github.io/AI-Interview-Simulator/) or open docs/index.html locally in a browser. In AI settings, use Chrome's on-device Prompt API when supported. Some devices require a model download. Alternatively, enter your own Gemini API key. Both questions use a matched scenario. The page makes a single review request after the second answer. It checks for all four sections before showing feedback. Choose **Save transcript** before leaving the page. Select **Practise again** for a different scenario.
+Open the [live interview](https://aerontekle.github.io/AI-Interview-Simulator/). Answer each question separately. After the second answer, select **Get feedback**. The default is Gemini 3.1 Flash-Lite through a server-side API connection. Visitors do not enter a key. Choose **Save transcript** before leaving the page or **Practise again** for another scenario.
 
-Gemini mode sends both answers to Google using the Gemini 3.1 Flash-Lite REST API. Your quota or charges may apply. The site has no database, analytics or embedded key. It uses no third-party scripts. Keep your key private, use only fictional business details and reload the page to clear the session. Review AI feedback against the linked material.
+Only the scenario number and the two answers go to the server. It validates the request, adds the matching questions and grading guide, then asks Google Gemini for feedback. The server stores its API key as a hosted secret and tracks aggregate request counts only. Avoid real personal or company information. Check the feedback against the linked materials.
+
+The shared service accepts at most four requests per minute and 20 per UTC day. Google's own quota may be lower. In a supported desktop Chrome browser, **AI settings** also offers on-device feedback. This option may need a model download and can be used with a local copy of docs/index.html. The cloud option requires the live website.
 
 ## Checks
 

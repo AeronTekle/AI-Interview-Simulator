@@ -10,7 +10,7 @@ const context=vm.createContext({document,window:{},AbortSignal,Blob,URL:{createO
   fetch:async(url,params)=>{
     requests.push({url,params});
     if(fail)return {ok:false,status:429};
-    return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:JSON.stringify(result)}]}}]})};
+    return {ok:true,text:async()=>JSON.stringify(result)};
   }});
 const run=code=>vm.runInContext(code,context);
 run(read('app.js'));
@@ -19,21 +19,21 @@ const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
   ui.answer.value='  ';await submit();assert.equal(run('answers.length'),0);
   ui.answer.value='first answer';await submit();
   assert.equal(requests.length,0);assert.equal(run('transcript()'),'');assert.equal(ui.step.textContent,'Question 2 of 2');
-  ui.answer.value='second answer';await submit();assert.ok(ui.config.open);assert.equal(requests.length,0);
-  ui.key.value='test-only-placeholder';ui.mode.value='cloud';ui.apply.onclick();
+  ui.answer.value='second answer';assert.equal(ui.notice.hidden,false);
   await submit();assert.match(ui.status.textContent,/quota/);assert.equal(ui.answer.value,'second answer');assert.equal(run('answers.length'),1);
   fail=false;await Promise.all([submit(),submit()]);assert.equal(requests.length,2);
-  assert.match(requests[1].url,/^https:\/\/generativelanguage.googleapis.com\//);
-  assert.ok(!requests[1].params.body.includes(ui.key.value));
-  assert.match(requests[1].params.body,/first answer.*second answer/);
+  assert.equal(requests[1].url,'https://first-round-feedback-at.atleks.chatgpt.site/review');
+  assert.equal(Object.keys(requests[1].params.headers).length,1);
+  assert.deepEqual(JSON.parse(requests[1].params.body),{scenario:0,answers:['first answer','second answer']});
+  assert.equal(ui.key,undefined);
   assert.equal(ui.review.hidden,false);assert.equal(ui.summary.children.length,8);
   ui.download.onclick();const t=await download.text();
-  assert.ok(!t.includes(ui.key.value));assert.ok(t.indexOf('first answer')<t.indexOf('second answer'));
+  assert.ok(!t.includes('GEMINI_API_KEY'));assert.ok(t.indexOf('first answer')<t.indexOf('second answer'));
   assert.ok(t.includes('Answer guide')&&t.includes('actual error')&&t.includes('What to review'));
   context.window.LanguageModel={availability:async()=>'available',create:async()=>({
     prompt:async(input,opts)=>{assert.equal(opts.responseConstraint.required.length,4);localCalls++;return JSON.stringify(result)},
     destroy(){cleanup++}})};
-  await run('detect()');ui.mode.value='device';ui.apply.onclick();assert.equal(ui.key.value,'');
+  await run('detect()');ui.mode.value='device';ui.apply.onclick();
   for(let i=1;i<=6;i++){
     ui.restart.onclick();assert.equal(run('transcript()'),'');
     ui.answer.value='one';await submit();assert.equal(localCalls,i-1);assert.equal(ui.review.hidden,true);

@@ -46,7 +46,7 @@ const checks=[
   'The closest embedding does not necessarily identify the valid policy version.'
 ];
 const language={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
-let current=0,answers=[],report=null,busy=false,engine='',available='unavailable',modelLabel='';
+let current=0,answers=[],report=null,busy=false,engine='cloud',available='unavailable',modelLabel='';
 const topic=()=>cases[current];
 const link=()=> 'https://www.youtube.com/watch?v='+topic()[4]+'&t='+topic()[5]+'s';
 function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
@@ -57,6 +57,7 @@ function count(){
 }
 function render(){
   const n=answers.length;
+  $('notice').hidden=n!==1||engine!=='cloud';
   $('step').textContent=n===2?'Interview complete':'Question '+(n+1)+' of 2';
   $('bar').className=n?'filled':'';
   $('answerForm').hidden=n===2;$('review').hidden=n!==2;
@@ -75,7 +76,7 @@ function render(){
 }
 function settingsText(){
   const local=$('mode').value==='device';
-  $('device').hidden=!local;$('cloud').hidden=local;$('warning').hidden=true;
+  $('device').hidden=!local;$('cloud').hidden=local;
   $('device').textContent=available==='available'?'Ready on this device. Your answers stay in Chrome.':
     available==='unavailable'?'On-device AI is unavailable here. Use the Gemini API instead.':'Chrome needs to download a model on first use. Your answers stay on this device.';
 }
@@ -83,12 +84,13 @@ function showSettings(){
   $('mode').value=engine||'cloud';settingsText();$('config').showModal();
 }
 function indicator(){
-  $('engine').textContent=engine==='device'?'Chrome on-device AI'+(available==='available'?'':' · Download required'):engine==='cloud'?'Gemini 3.1 Flash-Lite API':'AI settings · Add a Gemini key for feedback';
+  $('notice').hidden=answers.length!==1||engine!=='cloud';
+  $('engine').textContent=engine==='device'?'Chrome on-device AI'+(available==='available'?'':' · Download required'):'Gemini 3.1 Flash-Lite API';
 }
 async function detect(){
   try{if(window.LanguageModel)available=await window.LanguageModel.availability(language)}catch{}
   $('mode').options[0].disabled=available==='unavailable';
-  if(!engine&&available!=='unavailable')engine='device';
+  if(window.location?.protocol==='file:'&&available!=='unavailable')engine='device';
   indicator();
 }
 async function evaluateAnswers(pair){
@@ -102,14 +104,12 @@ async function evaluateAnswers(pair){
       raw=await session.prompt(payload,{responseConstraint:schema,signal:AbortSignal.timeout(90000)});
     }finally{session.destroy()}
   }else{
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',{
+    const r=await fetch('https://first-round-feedback-at.atleks.chatgpt.site/review',{
       method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(60000),
-      headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},
-      body:JSON.stringify({systemInstruction:{parts:[{text:instructions}]},contents:[{role:'user',parts:[{text:payload}]}],
-      generationConfig:{responseMimeType:'application/json',responseJsonSchema:schema}})});
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({scenario:current,answers:pair})});
     if(!r.ok)throw Error(String(r.status));
-    const data=await r.json();
-    raw=data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text).join('');
+    raw=await r.text();
   }
   const obj=JSON.parse(raw);
   if(!Object.keys(labels).every(k=>typeof obj?.[k]==='string'&&obj[k].trim()))throw Error('format');
@@ -120,7 +120,7 @@ async function submit(e){
   const answer=$('answer').value.trim();
   if(!answer||busy||report)return;
   if(!answers.length){answers.push(answer);render();return}
-  if(!engine||(engine==='cloud'&&!$('key').value.trim())){showSettings();return}
+  if(engine==='cloud'&&window.location?.protocol==='file:'){status('Open the live website for Gemini feedback or select on-device AI in settings.',true);return}
   busy=true;$('answer').disabled=true;$('settings').disabled=true;count();status('Reviewing both answers…');
   try{
     const result=await evaluateAnswers([answers[0],answer]);
@@ -128,9 +128,8 @@ async function submit(e){
     status();render();
   }catch(err){
     const why=engine==='device'?'Chrome could not complete the review. Retry or switch to Gemini in AI settings.':
-      ['400','401','403'].includes(err.message)?'Google rejected the request. Check the key and its permissions in AI settings.':
-      err.message==='429'?'Gemini quota reached. Try later or change the model in AI settings.':
-      'No complete review received. Check your connection and try again.';
+      err.message==='429'?'The shared Gemini quota has been reached. Try later or choose on-device AI in settings if available.':
+      'Gemini could not complete the review. Retry or select on-device AI in settings if available.';
     status(why+' Both answers are still here.',true);
   }finally{busy=false;$('answer').disabled=false;$('settings').disabled=false;count()}
 }
@@ -142,10 +141,6 @@ function transcript(){
 }
 $('apply').onclick=()=>{
   const mode=$('mode').value;
-  if(mode==='cloud'&&!$('key').value.trim()){
-    $('warning').textContent='Enter a Gemini key to enable feedback.';$('warning').hidden=false;return;
-  }
-  if(mode==='device')$('key').value='';
   engine=mode;indicator();$('config').close();status(answers.length?'Ready. Select Get feedback to review both answers.':'');
 };
 $('settings').onclick=showSettings;$('close').onclick=()=>$('config').close();$('mode').onchange=settingsText;
@@ -165,4 +160,5 @@ for(let i=0;i<36;i++){
   p.setAttribute('stroke',i%5?'#84dca9':'#cdfca6');p.setAttribute('stroke-width','.95');
   p.setAttribute('opacity',.38+i*.013);p.setAttribute('fill','none');$('wave').append(p);
 }
+$('notice').textContent='Get feedback sends both answers to Google Gemini. Use fictional details only.';
 render();detect();
