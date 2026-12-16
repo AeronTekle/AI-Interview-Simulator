@@ -2,6 +2,10 @@
 
 Practise explaining AI to a hiring manager for a junior business analyst role. The website is a two-question warm-up. The local project runs a longer, adaptive interview.
 
+## [Five-minute oral practice](https://aerontekle.github.io/AI-Interview-Simulator/oral.html)
+
+Choose from eight original business scenarios covering all 31 course topics. Answer five questions aloud before opening the worked answers, course links and follow-ups. The clock is optional. This self-study page uses no microphone or API and does not produce an interview transcript.
+
 ## Local project
 
 Open this folder as its **own project** in ChatGPT desktop with Codex or a compatible coding assistant that reads AGENTS.md. Keep the hidden .agents folder in place. In a new project chat, say **Start an interview**. Answer one question per turn. Aim for 40–50 seconds per answer. You can ask for clarification, skip a question, pause or end early.

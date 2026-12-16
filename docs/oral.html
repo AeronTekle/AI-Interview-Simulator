@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://first-round-feedback-at.atleks.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Five-minute practice | First Round</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="course.js?v=4" defer></script>
+<link rel="stylesheet" href="oral.css?v=1">
+<script src="oral.js?v=1" defer></script>
+</head>
+<body><header><nav><strong><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#074938"/><path d="M8 19h3m4-6v12m5-17v22m5-17v12m4-6h1" stroke="#c2fb99" stroke-width="3" stroke-linecap="round"/></svg>First Round</strong><a href="index.html">AI interview</a></nav></header>
+<main>
+<section id="home">
+<div class="hero"><span class="over">Oral exam practice</span><h1>Five-minute cases</h1><p>Take the analyst’s seat. Explain a concept, apply it and defend your decision.</p></div>
+<p class="intro">Pick a case and answer five questions aloud. Aim for 40–50 seconds each. Check your reasoning at the end, then try the follow-ups. No microphone or API needed.</p>
+<div id="cases"></div>
+<details><summary>About these cases</summary><p>These are original practice scenarios drawn from the concepts in Karpathy’s lecture, 24 IBM videos and the public outlines of six Anthropic modules. The examples, numbers and follow-ups are for practice. The source links point to the course materials, which may use different examples.</p><p>This self-study exercise does not record your answers or produce either of the two interview transcripts.</p></details>
+</section>
+<section class="panel" id="round" hidden>
+<div class="actions"><strong class="kicker" id="step"></strong><button id="leave">All cases</button></div>
+<h2 id="case"></h2><p id="scenario"></p>
+<div id="ask"><progress id="progress" max="5" value="1"></progress><h2 tabindex="-1" id="prompt"></h2>
+<div class="actions"><button id="timer">Pause timer</button><span id="time" role="timer">5:00</span><button class="primary" id="next">Next question</button></div></div>
+<div id="review" hidden><p id="hint">Compare each answer with yours. Did you explain the mechanism, apply it to the case and identify a limitation? Try each follow-up before revealing the reasoning.</p><div id="answers"></div>
+<div class="actions"><button id="retry">Repeat this case</button><button class="primary" id="again">Choose another case</button></div></div>
+</section>
+</main></body></html>
