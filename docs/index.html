@@ -6,10 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://first-round-feedback-at.atleks.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>First Round | AI job interview</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=12">
 <script src="course.js?v=4" defer></script>
 <script src="interview.js?v=5" defer></script>
-<script src="app.js?v=4" defer></script>
+<script src="revision.js?v=2" defer></script>
+<script src="app.js?v=12" defer></script>
 </head>
 <body>
 <header><nav><strong><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#074938"/><path d="M8 19h3m4-6v12m5-17v22m5-17v12m4-6h1" stroke="#c2fb99" stroke-width="3" stroke-linecap="round"/></svg>First Round</strong>
@@ -27,7 +28,9 @@
 <h2>What would you like to practise?</h2>
 <label for="topic">Interview topic</label>
 <select id="topic"><option value="">Surprise me</option></select>
-<p id="overview">Get feedback and links to the course materials after your second answer. <a href="oral.html">Try a five-minute oral case</a> for extra practice.</p>
+<div id="focusBox" hidden><label for="focus">Study focus</label><select id="focus"></select></div>
+<p id="overview">Get feedback and course links after your second answer.</p>
+<div class="studyLinks"><a href="study.html">Study library<span>222 questions and answers</span></a><a href="oral.html">Five-minute cases<span>8 timed practice rounds</span></a></div>
 <div class="actions"><span id="privacy">Use fictional business details.</span><button class="primary" id="start">Start interview</button></div>
 </div>
 <div class="progress" id="progress" hidden><span id="step">Question 1 of 2</span><div aria-hidden="true"><i></i><i id="bar"></i></div></div>
@@ -40,7 +43,7 @@
 </form>
 <div id="review" hidden>
 <h2 tabindex="-1" id="resultTitle">Your feedback</h2>
-<div id="summary"></div>
+<div id="summary"></div><div id="workedReview" hidden><h3>Example answer</h3><p id="example"></p><details><summary>How your answers were assessed</summary><p id="comparison"></p></details></div>
 <div id="source"></div>
 <details><summary>Compare with the course notes</summary><div id="reference"></div></details>
 <details><summary>Review your answers</summary><div id="history"></div></details>

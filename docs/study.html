@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://first-round-feedback-at.atleks.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Study library | First Round</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="course.js?v=4" defer></script>
+<link rel="stylesheet" href="study.css?v=2">
+<script src="revision.js?v=2" defer></script>
+<script src="study.js?v=2" defer></script>
+</head>
+<body><header><nav><strong><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#074938"/><path d="M8 19h3m4-6v12m5-17v22m5-17v12m4-6h1" stroke="#c2fb99" stroke-width="3" stroke-linecap="round"/></svg>First Round</strong><a href="index.html">AI interview</a></nav></header>
+<main>
+<section class="hero"><div><span class="over">Oral exam practice</span><h1>Study library</h1><p>Explain it aloud. Check your reasoning. Revisit what you missed.</p></div>
+<div class="score"><strong id="known">0 of 222</strong><span>marked confident</span><progress id="meter" value="0" max="222"></progress></div></section>
+<div class="actions line"><a href="oral.html">Try a five-minute case →</a><span>31 topics · 222 questions · No API usage here</span></div>
+<div id="desk">
+<div class="filters">
+<label>Search the course<input id="search" type="search" placeholder="Try RAG, embeddings or precision"></label>
+<label>Source<select id="group"><option value="">All sources</option><option value="I">IBM Technology</option><option value="K">Karpathy</option><option value="A">Anthropic</option></select></label>
+<label>Progress<select id="filter"><option value="">All questions</option><option value="again">Review again</option><option value="new">Unmarked</option><option value="know">Confident</option></select></label>
+<button class="primary" id="shuffle">Quick practice</button>
+</div>
+<section class="columns">
+<aside><div class="head"><strong id="stats" role="status"></strong><button id="reset">Clear filters</button></div><div id="list"></div></aside>
+<article id="reader" aria-label="Course notes"></article>
+</section>
+</div>
+<section id="quiz" class="panel" hidden>
+<div class="head"><strong id="counter"></strong><button id="leave">Back to notes</button></div>
+<p class="kicker" id="subject"></p><h2 tabindex="-1" id="prompt"></h2>
+<p id="tip"></p><div id="clockrow" class="row"><button id="clock">Start 45s timer</button><span id="time" role="timer">0:45</span></div>
+<button id="reveal" class="primary">Show worked answer</button>
+<div id="solution" hidden><h3>One way to answer</h3><p id="worked"></p><div id="origin" class="row"></div>
+<p>Could you explain the reasoning without notes and give an example?</p>
+<div class="row"><button id="again">Review again</button><button id="know" class="primary">Confident</button></div></div>
+</section>
+<p id="storage" hidden>Progress is available in this tab only.</p>
+<details class="about"><summary>About the sources and your progress</summary>
+<p>Original revision questions and applications based on Karpathy’s lecture, 24 IBM videos and the public descriptions of six Anthropic modules. They do not reproduce the full videos or enrolled readings. Each video has a link to the beginning and a suggested starting point for the overall topic. Individual exercises can cover other parts of the video.</p>
+<p>The timer never records your voice. Progress is kept in this browser on this device. Quick practice draws from the current filters. The separate AI interview uses Gemini by default and may consume quota.</p></details>
+</main></body></html>

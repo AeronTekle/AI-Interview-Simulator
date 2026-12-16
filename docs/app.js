@@ -13,7 +13,8 @@ function count(){
 }
 function lock(on){
   busy=on;
-  for(const id of ['start','topic','settings','answer'])$(id).disabled=on;
+  for(const id of ['start','topic','settings','answer','focus'])$(id).disabled=on;
+  if(session?.focus)$('settings').disabled=true;
   count();
 }
 function choose(){
@@ -28,7 +29,26 @@ for(const [prefix,title] of [['K','Andrej Karpathy'],['A','Anthropic Academy'],[
   }
   $('topic').append(group);
 }
+const sections=new Map(Object.entries(revision).flatMap(([id,c])=>c.qs.map(([ask,answer],i)=>[id+'-'+(i+1),{id,ask,answer}])));
+function focusList(){
+  const topic=$('topic').value;
+  $('focusBox').hidden=!topic||engine!=='cloud';
+  const any=el('option','Any section');any.value='';
+  $('focus').replaceChildren(any);
+  if(topic)revision[topic].qs.forEach(([ask],i)=>{
+    const option=el('option',(i+1)+'. '+ask);
+    option.value=topic+'-'+(i+1);$('focus').append(option);
+  });
+  $('focus').value='';
+}
+$('topic').onchange=focusList;
+const initial=window.location?.hash?.slice(1);
+if(sections.has(initial))$('topic').value=sections.get(initial).id;
+focusList();
+if(sections.has(initial))$('focus').value=initial;
 function indicator(){
+  $('focusBox').hidden=!$('topic').value||engine!=='cloud';
+  $('overview').textContent=engine==='cloud'?'Get feedback and course links after your second answer.':'On-device interviews use the topic overview. Section selection is available with Gemini.';
   $('engine').textContent=modelName(engine);
   $('privacy').textContent=engine==='cloud'?'Gemini receives your answers. Use fictional details.':'Answers stay in this browser.';
   $('notice').hidden=engine!=='cloud';
@@ -47,7 +67,7 @@ async function detect(){
   indicator();
 }
 async function request(input){
-  const job=Interview.build(input);
+  const job=input.focus?null:Interview.build(input);
   let raw;
   if(engine==='device'){
     const local=await window.LanguageModel.create({...language,initialPrompts:[{role:'system',content:job.system}],
@@ -58,10 +78,22 @@ async function request(input){
     }finally{local.destroy()}
   }else{
     if(window.location?.protocol==='file:')throw Error('offline');
-    const r=await fetch(api,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+    const r=await fetch(input.focus?api.replace('/interview','/practice'):api,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
       signal:AbortSignal.timeout(60000),headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
     if(!r.ok)throw Error(String(r.status));
     raw=await r.text();
+    if(input.focus){
+      const o=JSON.parse(raw);
+      if(input.answers.length===2){
+        if(![...Object.keys(Interview.labels),'example','comparison'].every(k=>typeof o?.[k]==='string'&&o[k].trim()))throw Error('format');
+        return o;
+      }
+      const c=sections.get(o?.point);
+      if(!c||typeof o.question!=='string'||!/^[^?]+\?$/.test(o.question)||
+         (!input.answers.length&&o.point!==input.focus)||
+         (input.answers.length&&(input.questions[0].point===o.point||![input.topic,courseCards[input.topic].related].includes(c.id))))throw Error('format');
+      return {question:o.question,point:o.point};
+    }
   }
   return Interview.parse(input,JSON.parse(raw));
 }
@@ -73,15 +105,28 @@ function showQuestion(){
   $('submit').textContent=i?'Get feedback':'Next question';
   indicator();count();$('question').focus();
 }
-function sources(){return session.questions.map((q,i)=>Interview.source(session.topic,q,i))}
+function sources(){
+  return session.questions.map((q,i)=>{
+    if(!session.focus)return Interview.source(session.topic,q,i);
+    const c=sections.get(q.point),topic=courseCards[c.id];
+    return {name:topic.title+' · Topic reference ('+topic.time+')',text:c.ask+' '+c.answer,url:topic.source,code:q.point};
+  });
+}
 function showReview(){
   $('answerForm').hidden=true;$('review').hidden=false;$('step').textContent='Interview complete';
   for(const id of ['summary','history','reference','source'])$(id).replaceChildren();
   for(const [key,label] of Object.entries(Interview.labels))$('summary').append(el('h3',label),el('p',report[key]));
+  $('workedReview').hidden=!session.focus;
+  $('example').textContent=report.example||'';$('comparison').textContent=report.comparison||'';
   $('source').append(el('h3','Course materials'));
   sources().forEach((ref,i)=>{
     const label='Q'+(i+1),link=el('a',ref.name),row=el('p',label+' · ');
-    link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';row.append(link);$('source').append(row);
+    link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';row.append(link);
+    if(ref.code){
+      const a=el('a','Study this section');a.href='study.html#'+ref.code;a.target='_blank';a.rel='noopener';
+      row.append(el('br',''),a);
+    }
+    $('source').append(row);
     $('reference').append(el('p',label+' · '+ref.text));
     $('history').append(el('h3',session.questions[i].question),el('p',session.answers[i]));
   });
@@ -93,6 +138,10 @@ async function advance(answer){
   if(!starting&&!answer?.trim())return;
   const input=starting?{topic:choose(),questions:[],answers:[]}:
     {...session,answers:[...session.answers,answer.trim()]};
+  if(starting&&engine==='cloud'){
+    const n=revision[input.topic].qs.length;
+    input.focus=$('focus').value||input.topic+'-'+(1+Math.floor(Math.random()*n));
+  }
   const i=input.answers.length;
   lock(true);status(['Preparing a question from the course notes…','Writing a follow-up based on your answer…','Reviewing both answers…'][i]);
   try{
@@ -101,7 +150,7 @@ async function advance(answer){
     if(i===2){report=result;showReview()}
     else{session.questions.push(result);lastTopic=session.topic;showQuestion()}
   }catch(e){
-    const alt=engine==='cloud'&&available!=='unavailable'?' You can switch to on-device AI in settings.':'';
+    const alt=engine==='cloud'&&!session?.focus&&available!=='unavailable'?' You can switch to on-device AI in settings.':'';
     const reason=e.message==='offline'?'Use the live website for Gemini feedback.':
       e.message==='429'?'The shared Gemini quota has been reached. Try again later.':
       e.message==='format'||e.message==='502'?'The response could not be verified against the course notes. Please retry.':
@@ -116,6 +165,7 @@ function transcript(){
     'Interviewer (Q1, Q2) and reviewer\n'+modelLog.join(' / '),
     ...session.questions.map((q,i)=>'Question '+(i+1)+'\n'+q.question+'\n\nCandidate\n'+session.answers[i]),
     'Feedback',...Object.entries(Interview.labels).map(([k,l])=>l+'\n'+report[k]),
+    ...(report.example?['Example answer',report.example,'Assessment by question',report.comparison]:[]),
     'Course materials',...refs.map((r,i)=>'Q'+(i+1)+' · '+r.name+'\n'+r.url+'\n'+r.text)].join('\n\n');
 }
 $('apply').onclick=()=>{engine=$('mode').value;indicator();$('config').close();status()};
@@ -129,11 +179,11 @@ $('restart').onclick=()=>{
   $('review').hidden=true;$('progress').hidden=true;$('intro').hidden=false;
   for(const id of ['summary','reference','history','source','question'])$(id).replaceChildren();
   document.querySelectorAll('details').forEach(item=>item.open=false);
-  status();indicator();$('start').focus();
+  lock(false);status();indicator();$('start').focus();
 };
 $('download').onclick=()=>{
   const url=URL.createObjectURL(new Blob([transcript()],{type:'text/plain;charset=utf-8'}));
-  const a=el('a','Download');a.download='Website-Interview.txt';a.href=url;a.click();
+  const a=el('a','Download');a.download='Website-Interview-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.href=url;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 for(let i=0;i<36;i++){

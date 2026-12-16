@@ -3,21 +3,21 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const read=f=>fs.readFileSync(path.join(__dirname,'../docs',f),'utf8');
 const item=()=>({value:'',options:[{}],children:[],append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},click(){},focus(){},scrollIntoView(){},setAttribute(){},showModal(){this.open=true},close(){this.open=false}});
 const html=read('index.html'),ui=Object.fromEntries([...html.matchAll(/id="(.*?)"/g)].map(m=>[m[1],item()]));
-const result={strengths:'credit',gaps:'omission',corrections:'actual error',review:'exercise'};
+const result={strengths:'credit',gaps:'omission',corrections:'actual error',review:'exercise',comparison:'candidate answer',example:'stronger answer'};
 const document={getElementById:id=>ui[id],createElement:item,createElementNS:item,querySelectorAll:()=>[item(),item()]};
 let requests=[],fail=false,localCalls=0,cleanup=0,download;
 const q1={question:'What is a context window?',point:'I04-1'};
 const q2={question:'How would you test the claim that a larger context window guarantees accuracy?',point:'I04-3'};
 const context=vm.createContext({document,window:{},AbortSignal,Blob,URL:{createObjectURL(b){download=b;return 'blob:test'}},setTimeout(){},
   fetch:async(url,params)=>{
-    assert.equal(url,'https://first-round-feedback-at.atleks.chatgpt.site/interview');
+    assert.equal(url,'https://first-round-feedback-at.atleks.chatgpt.site/practice');
     assert.equal(Object.keys(params.headers).length,1);
     const input=JSON.parse(params.body);requests.push(input);
     if(fail)return {ok:false,status:429};
     return {ok:true,text:async()=>JSON.stringify([q1,q2,result][input.answers.length])};
   }});
 const run=code=>vm.runInContext(code,context);
-for(const file of ['course.js','interview.js','app.js'])run(read(file));
+for(const file of ['course.js','interview.js','revision.js','app.js'])run(read(file));
 const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
 (async()=>{
   assert.equal(requests.length,0);
@@ -35,8 +35,8 @@ const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
       if(Interview.build(task).context.history.length!==2)throw Error('History missing');
     }
   `);
-  ui.topic.value='I04';await Promise.all([ui.start.onclick(),ui.start.onclick()]);
-  assert.equal(requests.length,1);assert.equal(ui.question.textContent,q1.question);
+  assert.equal(run('sections.size'),222);ui.topic.value='I04';ui.topic.onchange();ui.focus.value='I04-1';await Promise.all([ui.start.onclick(),ui.start.onclick()]);
+  assert.equal(requests.length,1);assert.equal(requests[0].focus,'I04-1');assert.equal(ui.question.textContent,q1.question);
   assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I04-1',question:'Which planet has rings?'})"));
   assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I02-1',question:'How big is a context window?'})"));
   assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I04-1',question:'What is a context window? Why?'})"));

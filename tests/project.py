@@ -3,6 +3,12 @@ import contextlib, io, json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import interview as p
+import study
+assert len(study.SECTIONS)==222 and len(study.STUDY)==31
+assert len({c['ask'] for c in study.SECTIONS.values()})==222
+with contextlib.redirect_stdout(io.StringIO()) as matches:
+    study.search("context window")
+assert "context window" in matches.getvalue().lower()
 
 assert len(p.CARDS)==25 and len({c['source'] for c in p.CARDS.values()})==25
 assert set(p.CARDS)==set(" ".join(r[1] for r in p.ROUTES).split())
