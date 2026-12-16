@@ -6,8 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://first-round-feedback-at.atleks.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>First Round | AI job interview</title>
-<link rel="stylesheet" href="style.css">
-<script src="app.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="course.js?v=4" defer></script>
+<script src="interview.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </head>
 <body>
 <header><nav><strong><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#074938"/><path d="M8 19h3m4-6v12m5-17v22m5-17v12m4-6h1" stroke="#c2fb99" stroke-width="3" stroke-linecap="round"/></svg>First Round</strong>
@@ -17,11 +19,19 @@
 <svg id="wave" viewBox="0 0 400 205" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
 <div><span class="over">Junior business analyst</span>
 <h1>AI job interview</h1>
-<p>Answer two questions in your own words.<br>Get feedback after your second answer.</p></div>
+<p>Two questions based on your course.<br>Your first answer shapes the follow-up.</p></div>
 </section>
 <section class="panel" id="panel">
-<div class="progress"><span id="step">Question 1 of 2</span><div aria-hidden="true"><i></i><i id="bar"></i></div></div>
-<form id="answerForm">
+<div id="intro">
+<span class="kicker">Course practice</span>
+<h2>What would you like to practise?</h2>
+<label for="topic">Interview topic</label>
+<select id="topic"><option value="">Surprise me</option></select>
+<p id="overview">Get feedback and links to the course materials after your second answer.</p>
+<div class="actions"><span id="privacy">Use fictional business details.</span><button class="primary" id="start">Start interview</button></div>
+</div>
+<div class="progress" id="progress" hidden><span id="step">Question 1 of 2</span><div aria-hidden="true"><i></i><i id="bar"></i></div></div>
+<form id="answerForm" hidden>
 <h2 id="question" tabindex="-1"></h2>
 <label for="answer">Your answer</label>
 <textarea id="answer" placeholder="Type your answer here…" maxlength="2000" rows="5" required></textarea>
@@ -31,21 +41,21 @@
 <div id="review" hidden>
 <h2 tabindex="-1" id="resultTitle">Your feedback</h2>
 <div id="summary"></div>
-<p id="source"></p>
-<details><summary>Compare with the answer guide</summary><p id="reference"></p></details>
+<div id="source"></div>
+<details><summary>Compare with the course notes</summary><div id="reference"></div></details>
 <details><summary>Review your answers</summary><div id="history"></div></details>
 <div class="actions"><button id="restart" class="subtle">Practise again</button><button class="primary" id="download">Save transcript</button></div>
 </div>
 <p id="status" role="status" hidden></p>
 </section>
-<footer><span id="engine">Gemini 3.1 Flash-Lite</span><span>Use fictional business details.</span></footer>
+<footer><span id="engine">Gemini 3.1 Flash-Lite</span><span>2 questions · Feedback · Transcript</span></footer>
 </main>
 <dialog id="config" aria-labelledby="dialogTitle">
-<div class="actions"><h2 id="dialogTitle">AI feedback</h2><button aria-label="Close" id="close" class="subtle">×</button></div>
-<p id="explain">Choose how to review your answers. You can change this before submitting.</p>
+<div class="actions"><h2 id="dialogTitle">Interview settings</h2><button aria-label="Close" id="close" class="subtle">×</button></div>
+<p id="explain">Choose the model that asks questions and reviews your answers.</p>
 <label for="mode">Model connection</label>
 <select id="mode"><option value="device">Chrome on-device AI</option><option value="cloud">Gemini 3.1 Flash-Lite API</option></select>
-<div id="cloud" hidden><p>Both answers go to Google Gemini through the interview server when you select Get feedback. Use fictional information. No account or API key is needed.</p></div>
+<div id="cloud" hidden><p>Gemini generates two questions and a review. Your first answer goes to Google for the follow-up. Both answers go to Google for the review. No personal API key is needed.</p></div>
 <p id="device">Chrome runs the model on this device. The first use may require a model download.</p>
 
 <button id="apply" class="primary">Use this model</button>

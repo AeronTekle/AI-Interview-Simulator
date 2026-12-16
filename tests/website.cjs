@@ -5,41 +5,62 @@ const item=()=>({value:'',options:[{}],children:[],append(...x){this.children.pu
 const html=read('index.html'),ui=Object.fromEntries([...html.matchAll(/id="(.*?)"/g)].map(m=>[m[1],item()]));
 const result={strengths:'credit',gaps:'omission',corrections:'actual error',review:'exercise'};
 const document={getElementById:id=>ui[id],createElement:item,createElementNS:item,querySelectorAll:()=>[item(),item()]};
-let requests=[],fail=true,localCalls=0,cleanup=0,download;
+let requests=[],fail=false,localCalls=0,cleanup=0,download;
+const q1={question:'What is a context window?',point:'I04-1'};
+const q2={question:'How would you test the claim that a larger context window guarantees accuracy?',point:'I04-3'};
 const context=vm.createContext({document,window:{},AbortSignal,Blob,URL:{createObjectURL(b){download=b;return 'blob:test'}},setTimeout(){},
   fetch:async(url,params)=>{
-    requests.push({url,params});
+    assert.equal(url,'https://first-round-feedback-at.atleks.chatgpt.site/interview');
+    assert.equal(Object.keys(params.headers).length,1);
+    const input=JSON.parse(params.body);requests.push(input);
     if(fail)return {ok:false,status:429};
-    return {ok:true,text:async()=>JSON.stringify(result)};
+    return {ok:true,text:async()=>JSON.stringify([q1,q2,result][input.answers.length])};
   }});
 const run=code=>vm.runInContext(code,context);
-run(read('app.js'));
+for(const file of ['course.js','interview.js','app.js'])run(read(file));
 const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
 (async()=>{
-  ui.answer.value='  ';await submit();assert.equal(run('answers.length'),0);
-  ui.answer.value='first answer';await submit();
-  assert.equal(requests.length,0);assert.equal(run('transcript()'),'');assert.equal(ui.step.textContent,'Question 2 of 2');
-  ui.answer.value='second answer';assert.equal(ui.notice.hidden,false);
-  await submit();assert.match(ui.status.textContent,/quota/);assert.equal(ui.answer.value,'second answer');assert.equal(run('answers.length'),1);
-  fail=false;await Promise.all([submit(),submit()]);assert.equal(requests.length,2);
-  assert.equal(requests[1].url,'https://first-round-feedback-at.atleks.chatgpt.site/review');
-  assert.equal(Object.keys(requests[1].params.headers).length,1);
-  assert.deepEqual(JSON.parse(requests[1].params.body),{scenario:0,answers:['first answer','second answer']});
-  assert.equal(ui.key,undefined);
-  assert.equal(ui.review.hidden,false);assert.equal(ui.summary.children.length,8);
+  assert.equal(requests.length,0);
+  assert.equal(run('Interview.bank.length'),31);
+  run(`
+    for(const id of Interview.bank){
+      const task={topic:id,questions:[],answers:[]};
+      for(let n=0;n<2;n++){
+        const job=Interview.build(task);
+        const point=job.schema.properties.point.enum[0];
+        const q=Interview.parse(task,{point,question:(n?'How would a finance team use ':'What is meant by ')+courseCards[id].terms[0]+'?'});
+        if(!Interview.source(id,q,n).url.startsWith('https://'))throw Error('Missing source');
+        task.questions.push(q);task.answers.push('test');
+      }
+      if(Interview.build(task).context.history.length!==2)throw Error('History missing');
+    }
+  `);
+  ui.topic.value='I04';await Promise.all([ui.start.onclick(),ui.start.onclick()]);
+  assert.equal(requests.length,1);assert.equal(ui.question.textContent,q1.question);
+  assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I04-1',question:'Which planet has rings?'})"));
+  assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I02-1',question:'How big is a context window?'})"));
+  assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I04-1',question:'What is a context window? Why?'})"));
+  ui.answer.value='  ';await submit();assert.equal(requests.length,1);
+  ui.answer.value='A larger window guarantees accuracy.';fail=true;await submit();
+  assert.match(ui.status.textContent,/quota/);assert.equal(ui.answer.value,'A larger window guarantees accuracy.');
+  fail=false;await Promise.all([submit(),submit()]);assert.equal(requests.length,3);
+  assert.deepEqual(requests[2].questions,[q1]);assert.deepEqual(requests[2].answers,['A larger window guarantees accuracy.']);
+  assert.equal(ui.question.textContent,q2.question);assert.equal(run('transcript()'),'');
+  assert.equal(ui.summary.children.length,0);assert.equal(ui.answer.value,'');
+  ui.answer.value='second answer';await submit();
+  assert.deepEqual(requests[3].questions,[q1,q2]);assert.equal(ui.summary.children.length,8);
+  assert.equal(ui.review.hidden,false);assert.equal(ui.key,undefined);
   ui.download.onclick();const t=await download.text();
-  assert.ok(!t.includes('GEMINI_API_KEY'));assert.ok(t.indexOf('first answer')<t.indexOf('second answer'));
-  assert.ok(t.includes('Answer guide')&&t.includes('actual error')&&t.includes('What to review'));
+  for(const s of [q1.question,q2.question,'actual error','second answer','What to review','https://www.youtube.com/watch?v=-QVoIxEpFkM','10:10'])assert.ok(t.includes(s));
+  assert.equal(ui.source.children.length,3);assert.equal(ui.reference.children.length,2);
+  ui.restart.onclick();assert.equal(run('transcript()'),'');
   context.window.LanguageModel={availability:async()=>'available',create:async()=>({
-    prompt:async(input,opts)=>{assert.equal(opts.responseConstraint.required.length,4);localCalls++;return JSON.stringify(result)},
+    prompt:async(input,opts)=>{const job=JSON.parse(input);assert.ok(opts.responseConstraint.required.length>=2);
+      localCalls++;return JSON.stringify([q1,q2,result][job.history.length])},
     destroy(){cleanup++}})};
   await run('detect()');ui.mode.value='device';ui.apply.onclick();
-  for(let i=1;i<=6;i++){
-    ui.restart.onclick();assert.equal(run('transcript()'),'');
-    ui.answer.value='one';await submit();assert.equal(localCalls,i-1);assert.equal(ui.review.hidden,true);
-    ui.answer.value='two';await submit();assert.equal(localCalls,i);assert.equal(cleanup,i);
-    assert.match(run('transcript()'),/Chrome Prompt API/);
-  }
-  assert.equal(requests.length,2);
-  console.log('Six pairs, two API adapters, delayed feedback, no key in export, blank input, quota recovery, double click, reset and download passed with mock responses.');
+  await ui.start.onclick();ui.answer.value='one';await submit();ui.answer.value='two';await submit();
+  assert.equal(localCalls,3);assert.equal(cleanup,3);assert.equal(requests.length,4);
+  assert.match(run('transcript()'),/Chrome Prompt API/);
+  console.log('PASS: 31 topics, source validation, two separate questions, adaptive input, no early grading, quota recovery, two model modes and transcript.');
 })().catch(err=>{console.error(err);process.exitCode=1});

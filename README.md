@@ -32,11 +32,19 @@ Request a setting by name or let the interviewer choose. To inspect evidence out
 
 ## Website
 
-Open the [live interview](https://aerontekle.github.io/AI-Interview-Simulator/). Answer each question separately. After the second answer, select **Get feedback**. The default is Gemini 3.1 Flash-Lite through a server-side API connection. Visitors do not enter a key. Choose **Save transcript** before leaving the page or **Practise again** for another scenario.
+Open the [live interview](https://aerontekle.github.io/AI-Interview-Simulator/). Choose a topic or leave **Surprise me** selected. Press **Start interview**. Gemini 3.1 Flash-Lite generates one basic question using a selected course reading or video. After the first answer, it generates a follow-up that tests how the candidate applies the concept. Only after the second answer does it review strengths, omissions, errors and what to study. Select **Save transcript** before leaving the page.
 
-Only the scenario number and the two answers go to the server. It validates the request, adds the matching questions and grading guide, then asks Google Gemini for feedback. The server stores its API key as a hosted secret and tracks aggregate request counts only. Avoid real personal or company information. Check the feedback against the linked materials.
+### How the course materials guide the questions
 
-The shared service accepts at most four requests per minute and 20 per UTC day. Google's own quota may be lower. In a supported desktop Chrome browser, **AI settings** also offers on-device feedback. This option may need a model download and can be used with a local copy of docs/index.html. The cloud option requires the live website.
+The 31 starting topics come from 24 IBM videos, Karpathy’s talk and six Anthropic course modules. Run `python3 build_course.py` to refresh docs/course.js from knowledge/videos.json and knowledge/course.md. The website uses the study notes. It does not upload transcripts, read private files or send the local project's sample questions to Gemini. The browser and hosted service use the same course definitions and prompt logic in docs/interview.js.
+
+The model receives the selected notes and, for the follow-up, one related source and the actual first exchange. It must return a single question and the ID of a supporting point. The application checks the ID, topic vocabulary and question format. These checks cannot guarantee correct interpretation. Use the linked course passages in the final review to check the AI. The transcript includes both questions, both answers, feedback, model names, notes and source links.
+
+### Quota and privacy
+
+No personal key is required. In Gemini mode the interview service sends the first answer to Google when generating the follow-up and both answers when grading. Use fictional details. The server stores its API key as a hosted secret and tracks aggregate usage and service status. It does not save interview text.
+
+A normal cloud interview makes three model requests. Simply opening the page uses none. The shared limits are four requests per minute and 20 per UTC day. Retries also count, and Google may impose lower limits. In a supported desktop Chrome browser, **AI settings** offers on-device interviewing as an alternative. It may require a model download. Cloud mode requires the live site.
 
 ## Checks
 
