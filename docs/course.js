@@ -341,7 +341,7 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Getting started",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 1",
-    "notes": "Separate what a model learned, how its behaviour was refined and what the application supplies today. A polite assistant can be wrong. Diagnose the failure before changing the prompt.",
+    "notes": "When a response surprises you, first identify the behaviour you expected. Separate what the model learned in training, the assistant behaviour shaped by examples and feedback, and what the current application supplied. A fluent response can still be factually wrong. Check the actual input before deciding where the failure occurred.",
     "check": "",
     "related": "I01",
     "terms": [
@@ -356,7 +356,7 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Next Token Prediction",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 2",
-    "notes": "A likely continuation is useful for drafting a routine reminder. It can also invent a reference number when the format is familiar but the number is missing. Require a missing-value marker and check the record.",
+    "notes": "At each step the model assigns probabilities to possible next tokens. A decoding method selects one and the sequence grows. Sampling can produce different wording from the same input. A familiar pattern can also lead to a convincing but unsupported continuation. Repeating an answer does not verify it.",
     "check": "",
     "related": "K",
     "terms": [
@@ -369,7 +369,7 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Knowledge",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 3",
-    "notes": "A widely known term is easier to recall than a recent internal policy. Find the dated, authoritative record before making a claim. A prompt asking for certainty cannot install missing facts.",
+    "notes": "Distinguish information represented in trained weights from evidence supplied for this request. A model may explain a familiar term while missing a recent change. Check whether the relevant source was available, whether it was current and whether the answer follows from it. Providing a source changes the input without retraining the model.",
     "check": "",
     "related": "I09",
     "terms": [
@@ -383,7 +383,7 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Working Memory",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 4",
-    "notes": "Relevant text must be available now. It may be omitted, truncated or overlooked. Select the applicable clauses, include exceptions and reserve space for the response. A fresh chat can only use history if the system supplies it.",
+    "notes": "The current context has a finite token budget. Instructions, previous messages, retrieved passages and room for the reply all matter. A missing clause and a visible clause that the model overlooked can produce the same error. Compare the original input with a shorter version containing the same clause and its exceptions.",
     "check": "",
     "related": "I04",
     "terms": [
@@ -395,7 +395,7 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Steerability",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 5",
-    "notes": "Specify the task and a testable output. For example, request an invoice ID, amount and supporting line, with null for missing fields. Verify both the structure and the values. A valid format can contain a false value.",
+    "notes": "An instruction can influence the task, wording and format of an answer. It cannot supply an absent fact. Keep the evidence fixed, make the required behaviour explicit and compare the results. Check factual support separately from compliance with the requested format.",
     "check": "",
     "related": "I10",
     "terms": [
@@ -405,10 +405,10 @@ const courseCards = {
     ]
   },
   "A6": {
-    "title": "AI Capabilities and Limitations · When properties collide",
+    "title": "AI Capabilities and Limitations · Putting it all together and next steps",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 6",
-    "notes": "An expense assistant invents a mileage rate. First check whether the current rate was available. Then test a short extract against the whole manual. Finally ask for a quoted rate or “missing”. Keep other inputs fixed to isolate the cause. Check improvement on new claims.",
+    "notes": "Several properties can contribute to one failure. A plausible answer may reflect a familiar pattern, missing knowledge, overlooked evidence or an unclear instruction. Change one condition at a time and inspect the effect. A single improved answer is evidence to investigate, not proof of a reliable fix.",
     "check": "",
     "related": "I05",
     "terms": [
