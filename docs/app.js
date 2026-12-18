@@ -66,6 +66,25 @@ async function detect(){
   if(window.location?.protocol==='file:'&&available!=='unavailable')engine='device';
   indicator();
 }
+// Keep the full scenario in the visible question, model history and transcript.
+// These figures are the existing worked examples in the hosted study cards.
+const completeCases = {
+  'K-8':'The probability assigned to the observed next token increases from 0.1 to 0.5. How does this affect the training loss?',
+  'I04-4':'A 16,000-token context window must hold 2,500 tokens of instructions and chat, 1,500 of tool output and 2,000 for the reply. How much space remains for documents?',
+  'I06-2':'A policy requires an elapsed time of strictly under 30 whole days. Which boundary cases would you test?',
+  'I08-4':'For vectors (1, 0) and (2, 0), what does cosine similarity tell you about their directions?',
+  'I09-7':'In 50 questions, a RAG system retrieved the correct clause 40 times and used it correctly in 32 of those 40 cases. What is the retrieval success rate?',
+  'I17-5':'A reasoning model costs €0.20 extra per case and reduces error probability by two percentage points. At €30 per error, what is the expected net saving per case before other costs?',
+  'I20-4':'Among 1,000 transactions, 10 are fraudulent. Why is 99% accuracy misleading for a model that labels every transaction legitimate?',
+  'I20-5':'A detector flags 50 payments. Of those, 40 are real duplicates and it misses 10 other duplicates. What do precision and recall show here?',
+  'I20-7':'Model A scores 90% and model B scores 70% on the same benchmark. What would you check before choosing a model?',
+  'I24-3':'A tool saves two minutes per invoice across 3,000 invoices a month. Checking takes 40 hours per month. At €25 per hour, what is the monthly value of the remaining time before fees?'
+};
+function visibleQuestion(q){
+  const scenario=completeCases[q.point];
+  if(!scenario)return q;
+  return {point:q.point,question:scenario};
+}
 async function request(input){
   const job=input.focus?null:Interview.build(input);
   let raw;
@@ -92,7 +111,7 @@ async function request(input){
       if(!c||typeof o.question!=='string'||!/^[^?]+\?$/.test(o.question)||
          (!input.answers.length&&o.point!==input.focus)||
          (input.answers.length&&(input.questions[0].point===o.point||![input.topic,courseCards[input.topic].related].includes(c.id))))throw Error('format');
-      return {question:o.question,point:o.point};
+      return visibleQuestion({question:o.question,point:o.point});
     }
   }
   return Interview.parse(input,JSON.parse(raw));
@@ -109,7 +128,7 @@ function sources(){
   return session.questions.map((q,i)=>{
     if(!session.focus)return Interview.source(session.topic,q,i);
     const c=sections.get(q.point),topic=courseCards[c.id];
-    return {name:topic.title+' · Topic reference ('+topic.time+')',text:c.ask+' '+c.answer,url:topic.source,code:q.point};
+    return {name:topic.title+' · Topic reference ('+topic.time+')',text:q.point==='I09-7'?'Retrieval succeeds in 40 of 50 cases (80%). Of the 40 retrieved clauses, 32 are used correctly (80%). Overall, 32 of 50 cases succeed (64%).':c.ask+' '+c.answer,url:topic.source,code:q.point};
   });
 }
 function showReview(){
