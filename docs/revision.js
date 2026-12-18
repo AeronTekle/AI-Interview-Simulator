@@ -470,7 +470,7 @@ const revision = {
       ],
       [
         "How do you measure retrieval separately?",
-        "Label the required evidence for unseen questions. If 42 of 50 single-clause questions return the right passage in the top five, the hit rate at five is 84%. Then score answer correctness separately."
+        "Check whether the required passage was retrieved for each question. In the interview example, 40 of 50 questions retrieve the right clause (80%). Of those 40, the system uses 32 correctly (80%). Across all questions, 32 of 50 succeed (64%)."
       ]
     ]
   },
@@ -946,15 +946,15 @@ const revision = {
     "qs": [
       [
         "What shapes the behaviour of an AI assistant?",
-        "Separate patterns learned during pretraining, behaviour encouraged by later training and the evidence, tools and instructions available in this particular session."
+        "Separate the underlying model from the assistant and the application around it. Pretraining learns patterns, examples and feedback shape responses, and the application supplies the current instructions and context."
       ],
       [
         "Who owns a business decision made with AI support?",
-        "The organisation must assign a responsible decision-maker. A generated recommendation needs evidence, review proportionate to its consequences and a way to challenge mistakes."
+        "The person relying on the output must check it before acting. An assistant can draft a convincing answer without having the knowledge or context needed to justify it."
       ],
       [
         "What would you check first after an incorrect answer?",
-        "Reconstruct the request, available evidence and required task. Identify whether the result reflects a missing fact, limited attention, a poor instruction or another system failure."
+        "State what was expected and inspect the exact information the assistant received. Test whether supplying the missing evidence, changing its placement or clarifying the instruction fixes the problem."
       ]
     ]
   },
@@ -963,15 +963,15 @@ const revision = {
     "qs": [
       [
         "Why can an assistant draft a familiar email so effectively?",
-        "Common writing patterns make plausible continuations easy to generate. The structure can be useful while specific names, dates and amounts still need checking."
+        "Training exposes the model to recurring language patterns. Each selected token becomes part of the context for the next prediction. Familiar wording helps with structure, but an invented detail can sound just as natural."
       ],
       [
         "How could you demonstrate variability?",
-        "Repeat the same prompt with fixed evidence and settings. Compare factual consistency separately from style, then change one setting and repeat."
+        "Hold the prompt, model and context fixed and repeat with sampling enabled. A different early token changes the next distribution. Identical replies on a few runs do not establish that the answer is true."
       ],
       [
         "When should exactness be handled outside generation?",
-        "Use validated tools for totals, exact identifiers and record matching. Ask the assistant to interpret or explain the verified result."
+        "When the result follows an exact rule, use a deterministic check on verified inputs. A language model can interpret the request, but a probable continuation does not establish that a calculation is correct."
       ]
     ]
   },
@@ -980,15 +980,15 @@ const revision = {
     "qs": [
       [
         "Why might a model know accounting terminology but miss an internal rule?",
-        "Public terminology may appear frequently in training. A private or newly revised rule may never have been available. Supply the authoritative version."
+        "Common terminology may occur frequently in training. A private or newly revised rule might never have appeared. Supply the applicable version and check the claim against the relevant clause."
       ],
       [
         "How should an assistant resolve conflicting facts?",
-        "Check each source’s authority, effective date and scope. Surface unresolved conflicts and ask the responsible person instead of silently choosing a plausible value."
+        "Check which source applies to the question and date. If two sources genuinely conflict, explain the conflict and request clarification. A confident tone cannot settle which rule applies."
       ],
       [
         "How would you test the boundary of the model’s knowledge?",
-        "Compare public facts, recent changes and private details with and without evidence. Measure supported answers and appropriate abstentions on each category."
+        "Ask the same question with and without a verified passage. Compare the claims with the source. Improvement shows that the passage helped this task. It does not show that the model permanently learned it."
       ]
     ]
   },
@@ -997,15 +997,15 @@ const revision = {
     "qs": [
       [
         "Why might a chatbot forget an earlier correction?",
-        "The application may omit or summarise earlier turns. Inspect what is actually supplied and preserve important constraints explicitly."
+        "The application may omit earlier messages, or the correction may remain in a long context and receive too little attention. Inspect the input actually supplied before attributing the error to memory."
       ],
       [
         "How do you distinguish missing information from overlooked information?",
-        "Verify that the evidence reached the input. If present, isolate it or change its position while keeping the task constant and compare the results."
+        "Check the input for the exact passage. If present, keep the question fixed and try the same evidence in a shorter context. Improvement suggests a problem using available information. If absent, investigate how the context was assembled."
       ],
       [
         "How would you prepare context for a complex claim?",
-        "Include the applicable policy, linked exceptions and relevant transaction facts. Remove irrelevant duplicates and reserve space for the response."
+        "Select the applicable rule, its exceptions and the material facts. Retain the wording that determines eligibility, remove unrelated passages and leave space for the reply. Check whether the answer uses the exception."
       ]
     ]
   },
@@ -1014,32 +1014,32 @@ const revision = {
     "qs": [
       [
         "How would you make “review this invoice” testable?",
-        "Specify fields, units, evidence requirements and behaviour for missing values. Define which results will be compared with the source."
+        "Specify the fields, expected format and evidence needed for each value. Say how missing values should be handled. Check separately whether the reply follows the structure and whether each value matches its source."
       ],
       [
         "What are the limits of a strong instruction?",
-        "Instructions can steer behaviour without creating missing knowledge, reliable arithmetic or guaranteed compliance. Enforce material constraints with checks outside the model."
+        "A clear instruction can change the response format and direct attention to evidence. It cannot make an unavailable fact known. If a necessary fact is absent, ask the assistant to identify the missing information."
       ],
       [
         "What makes a fair comparison of two prompts?",
-        "Use identical held-out inputs and model settings, score against the same rubric and repeat where outputs vary. Count important mistakes separately."
+        "Keep the model, settings, documents and questions fixed. Change only the instruction. Compare responses against the same criteria and repeat trials where wording varies. Check accuracy independently of formatting."
       ]
     ]
   },
   "A6": {
-    "title": "When properties collide",
+    "title": "Putting it all together and next steps",
     "qs": [
       [
         "Why might an assistant invent a mileage rate?",
-        "A familiar question encourages a plausible number. The actual rate may be absent, overlooked in a long manual or requested without an evidence constraint."
+        "A familiar question can prompt a plausible continuation even when the current rate is absent. If the rate was supplied, it may have been overlooked. A request for a definite number can discourage an appropriate statement of uncertainty."
       ],
       [
         "How would you isolate the cause?",
-        "Add the correct source, then compare the whole manual with a short extract. Finally require a supporting quote or missing marker. Change one factor at a time."
+        "First inspect the input for the correct rate. If absent, supply it. If present, isolate the relevant clause. Then test a clearer instruction to report missing evidence. Change one condition per comparison and check whether the result holds on another question."
       ],
       [
         "When should the assistant stop trying?",
-        "If evidence remains missing, conflicting or too weak for a consequential decision, explain the uncertainty and send the case to an authorised reviewer."
+        "When the evidence still cannot support a decision, state what remains uncertain and identify the missing fact. Ask a person to resolve the conflict before acting. Retest the change on comparable cases."
       ]
     ]
   }
