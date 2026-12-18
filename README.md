@@ -4,7 +4,7 @@ Practise explaining AI to a hiring manager for a junior business analyst role. T
 
 ## [Study library](https://aerontekle.github.io/AI-Interview-Simulator/study.html)
 
-Search 222 original revision questions and answers. The 47 Karpathy questions, 157 IBM questions and 18 Anthropic questions cover 31 topics. Video links provide access to the original recording and a suggested starting point for each topic. The Anthropic material uses the public module descriptions. These are revision notes and applications, not a complete transcript or enrolled course.
+Search 222 original revision questions and answers. The 47 Karpathy questions, 157 IBM questions and 18 Anthropic questions cover 31 topics. Video links provide access to the original recording and a suggested starting point for each topic. The Anthropic guide maps the public syllabus to the assigned videos. Enrolment-only readings are unavailable in this copy.
 
 Try explaining an idea in 45 seconds. Apply it to a decision and give a way to check the outcome. Mark each question Confident or Review again. The progress filter lets you revisit difficult questions. Your marks stay in this browser on this device. For targeted practice, select **Interview on this section**. Only the AI interview uses model requests.
 
@@ -22,7 +22,7 @@ The interviewer starts with a basic concept, then moves through an explanation, 
 
 - [Course notes](knowledge/course.md) cover the six public modules of Anthropic Academy’s AI Capabilities and Limitations and Karpathy’s training and inference examples.
 - [Source cards](knowledge/videos.json) contain original summaries, questions, misconception checks and timestamped links from Karpathy and all 24 IBM videos. They are sufficient to use the project after cloning.
-- The private study copy uses 25 caption files in knowledge/transcripts/. They are excluded from Git along with all practice sessions. The Karpathy export stops at 3:03:47. The remaining section is covered in the study notes. Public copies use the same source cards without redistributing the captions.
+- The private study copy uses 25 caption files in knowledge/transcripts/. They are excluded from Git along with all practice sessions. The private Karpathy captions continue through the final line at 3:31:17 using the assigned YouTube transcript. Public copies use the same source cards without redistributing the captions.
 - To attach your own YouTube transcript export, use the card ID as its filename, for example knowledge/transcripts/I09.txt. Include a line reading “Video ID: T-D1OfcDW1M” in the first five lines and start each caption with a timestamp such as [4:17]. The helper checks the ID before using the passage.
 
 ### How it runs
@@ -50,7 +50,7 @@ Open the [live interview](https://aerontekle.github.io/AI-Interview-Simulator/).
 
 The 31 starting topics come from 24 IBM videos, Karpathy’s talk and six Anthropic course modules. Run `python3 build_course.py` to refresh docs/course.js from knowledge/videos.json and knowledge/course.md. The website uses the study notes. It does not upload transcripts, read private files or send the local project's sample questions to Gemini. The on-device interview uses docs/interview.js and topic summaries. Hosted Gemini interviews use a server-side set of longer notes organised by the section IDs in docs/revision.js. The server receives the chosen section ID and the exchanges needed for each step.
 
-The hosted service selects the first study passage, then uses the actual exchange to rank further sections from that topic and a related topic. The review includes an example and compares each response to the question. Each question request must return a single question and the ID of a supporting point. The application checks the ID, topic vocabulary and question format. These checks cannot guarantee correct interpretation. Use the linked course passages in the final review to check the AI. The transcript includes both questions, both answers, feedback, model names, notes and source links.
+The hosted service selects the first study passage, then uses the actual exchange to rank further sections from that topic and a related topic. For ten numerical study sections, the website uses fixed wording to show the full scenario. The same wording goes into the review and the transcript. The review includes an example and compares each response to the question. Each question request must return a single question and the ID of a supporting point. The application checks the ID, topic vocabulary and question format. These checks cannot guarantee correct interpretation. Use the linked course passages in the final review to check the AI. The transcript includes both questions, both answers, feedback, model names, notes and source links.
 
 ### Quota and privacy
 
