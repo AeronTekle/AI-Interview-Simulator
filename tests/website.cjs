@@ -18,6 +18,11 @@ const context=vm.createContext({document,window:{},AbortSignal,Blob,URL:{createO
   }});
 const run=code=>vm.runInContext(code,context);
 for(const file of ['course.js','interview.js','revision.js','app.js'])run(read(file));
+const repaired=run("visibleQuestion({point:'I09-7',question:'The system retrieved 40 clauses and used 32. What was retrieval success?'})");
+assert.match(repaired.question,/50 questions/);
+assert.match(repaired.question,/40 times/);
+assert.match(repaired.question,/32 of those 40/);
+assert.equal(run("Object.values(completeCases).every(q=>q.split('?').length===2 && q.endsWith('?'))"),true);
 const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
 (async()=>{
   assert.equal(requests.length,0);
