@@ -32,8 +32,8 @@ const revision = {
         "In pretraining, the next token already in a text supplies a target for the preceding context. Many positions supply learning signals. This is self-supervised learning."
       ],
       [
-        "What changes when the model gives the observed token a low probability?",
-        "The negative log probability gives a high loss. Backpropagation estimates how parameters affect that loss. An optimiser updates weights across many examples. A single update does not guarantee a fact is learned."
+        "When the model gives the actual next token a low probability, how does training use that mistake?",
+        "The training text supplies the target. A low probability for that token means a larger prediction error. Training adjusts the model’s parameters to improve its predictions across many examples."
       ],
       [
         "What does the network compute in a forward pass?",
@@ -52,8 +52,8 @@ const revision = {
         "Each generated token becomes part of the context for predicting the next. An early mistaken number can influence the rest of the answer."
       ],
       [
-        "How would you tell whether training is improving?",
-        "Track loss on unseen validation text as well as training text. Falling training loss alongside worsening validation loss suggests poor generalisation. Then check target tasks separately."
+        "What does a falling training loss tell you as you watch a language model learn?",
+        "The model is getting better at predicting the next tokens in its training examples. Generated samples may progress from scattered characters to recognisable words and sentences. A lower loss alone cannot establish that an answer is factual."
       ],
       [
         "Why can training be costly even before the chatbot has any users?",
@@ -188,8 +188,8 @@ const revision = {
         "Use it to draft and explore, supply the relevant evidence and independently verify material claims. Increase oversight as the cost of an error rises."
       ],
       [
-        "A fluent answer gives the wrong total. Where do you start?",
-        "Trace the source records, what reached the context, the calculation and the final wording. A missing row needs better retrieval. A calculation error calls for a verified tool. Retest the fix on new examples."
+        "A model gives a fluent explanation of a wrong invoice total. How would you locate the error?",
+        "Compare the original rows with the extracted data, any filters and the records supplied to the model. If the rows match, recompute the total and check the final wording. Fix the first discrepancy you find and test again."
       ]
     ]
   },
@@ -205,8 +205,8 @@ const revision = {
         "It generally refers to model scale, often the number of learned parameters. The amount of text available now is a separate context-window limit."
       ],
       [
-        "What are the main ingredients of training?",
-        "Data provide examples, the model architecture defines how patterns can be represented and compute enables optimisation. More of one cannot always compensate for poor quality elsewhere."
+        "Which three components does IBM use to explain a large language model?",
+        "Data, architecture and training. The data provide examples, the architecture defines how the network processes them and training adjusts its parameters. Computing power supports the training process."
       ],
       [
         "What does next-token training teach beyond grammar?",
@@ -234,8 +234,8 @@ const revision = {
         "A person can specify a spending threshold in code. A classifier can learn risk patterns from historical claims. The classifier can inherit historical biases or miss new patterns."
       ],
       [
-        "What does an anomaly detector tell an auditor?",
-        "It identifies unusual observations relative to learned or defined patterns. A rare legitimate purchase can be unusual. Investigate before attributing fraud."
+        "What makes deep learning a form of machine learning?",
+        "Both learn patterns from data. Deep learning uses neural networks with multiple layers. Other machine learning methods can learn patterns without using a deep neural network."
       ],
       [
         "Why use several neural network layers?",
@@ -267,20 +267,20 @@ const revision = {
         "An encoder creates contextual representations of an input. An autoregressive decoder generates a sequence using permitted context. Some architectures combine both, while many chat models use a decoder alone."
       ],
       [
-        "How can a transformer represent word order?",
-        "Positional information is added to representations or built into attention so that identical tokens in different locations can contribute differently."
+        "Why can translating a sentence word by word give the wrong meaning?",
+        "Languages can use different word orders and expressions. A transformer can use the relationships between words to interpret the input and generate a translation that makes sense in the other language."
       ],
       [
-        "Why can raw text be useful for training?",
-        "The text provides its own targets. A causal model predicts later tokens from earlier ones. Other objectives can reconstruct masked content using its context."
+        "How do pretraining on unlabelled text and supervised fine-tuning differ?",
+        "During pretraining the model learns patterns from large amounts of text. Supervised fine-tuning uses examples of the desired output to adapt the model to a task such as translation."
       ],
       [
-        "How do queries, keys and values relate to self-attention?",
-        "A token’s query is compared with keys at permitted positions. The resulting weights mix value vectors. This lets a word draw on surrounding information when building a representation."
+        "How does attention help a transformer interpret a word with more than one meaning?",
+        "Attention lets the model give different weights to other words in the sequence. In a sentence about depositing money, the surrounding words help identify which meaning of “bank” applies."
       ],
       [
-        "Why can training be parallel while generation remains sequential?",
-        "During training the target sequence is available and masking blocks future information. During ordinary decoding the next generated token must be known before the following step. Full attention also becomes expensive over long sequences."
+        "Why can a transformer process training text in parallel yet generate an answer one token at a time?",
+        "During training the sequence is already available, so many positions can be processed together. In ordinary next-token generation each selected token becomes part of the input for the next prediction. Karpathy demonstrates this sequence at 26:47."
       ]
     ]
   },
@@ -300,8 +300,8 @@ const revision = {
         "Token boundaries depend on the tokenizer and the actual text. Tables, uncommon names and number formatting can produce many pieces. Measure tokens with the relevant tokenizer."
       ],
       [
-        "A shared 16,000-token budget reserves 2,000 for output and uses 3,500 for instructions and history. What remains?",
-        "10,500 tokens remain for the question, documents and other inputs. Leave room for formatting and tool results. The exact accounting depends on the system."
+        "A 16,000-token context window must hold 2,500 tokens of instructions and chat, 1,500 of tool output and 2,000 for the reply. How much space remains for documents?",
+        "The other uses total 6,000 tokens. Subtracting them from 16,000 leaves 10,000 tokens for documents."
       ],
       [
         "Should we always use the longest available window?",
@@ -325,8 +325,8 @@ const revision = {
         "The training objective rewards likely text. Professional language and realistic-looking references can be generated without supporting evidence. Verify against the original record."
       ],
       [
-        "How do you distinguish a contradiction from an unsupported statement?",
-        "A stated amount of 500 contradicts a verified 400. A claimed reason absent from the source is unsupported and could still be true. Flag them differently."
+        "What can a hallucinated answer contradict?",
+        "It can contradict an earlier sentence in the same response, the user’s prompt or an established fact. A claim with no supporting evidence also needs checking, even if it has not yet been shown false."
       ],
       [
         "How can training data create factual errors?",
@@ -358,8 +358,8 @@ const revision = {
         "A fixed rule on the same validated inputs and state returns the same outcome. For example, route amounts greater than 5,000 to a manager."
       ],
       [
-        "Does exactly 5,000 need approval under a “greater than 5,000” rule?",
-        "No. “At least 5,000” would include it. Verify the policy wording and test just below, equal to and just above the threshold."
+        "A refund requires an order under 30 whole days old and an item that was not a final sale. How do you test the age boundary?",
+        "At 29 days the age condition passes. At 30 days it fails. A 29-day-old order still fails the full rule if the item was a final sale."
       ],
       [
         "Where can probabilistic interpretation add value?",
@@ -399,12 +399,12 @@ const revision = {
         "Lowercasing or removing punctuation may help ordinary text but destroy distinctions in product codes or amounts. Retain the original record for verification."
       ],
       [
-        "How do count-based representations differ from dense embeddings?",
-        "A bag of words tracks term counts and can be sparse. Dense embeddings learn distributed features, helping match related wording. Exact terms can still matter."
+        "Why might TF-IDF give a specialised word more weight than a common word?",
+        "A word that occurs often in one document but rarely across the collection helps distinguish that document. A word found in almost every document is usually less informative."
       ],
       [
-        "How do Word2Vec and GloVe learn relationships?",
-        "Word2Vec learns from prediction involving nearby words. GloVe uses aggregate co-occurrence statistics. Both can capture relationships while inheriting biases from the corpus."
+        "How do Word2Vec’s CBOW and skip-gram methods differ from each other and from GloVe?",
+        "CBOW predicts a target word from the surrounding words. Skip-gram predicts surrounding words from the target. GloVe uses counts of how often words occur together across the collection."
       ],
       [
         "Why give “bank” different representations in different sentences?",
@@ -428,12 +428,12 @@ const revision = {
         "Divide it into meaningful passages, embed them and index the vectors with text references, access rights, dates and version information. Use a compatible query representation."
       ],
       [
-        "How do we measure closeness?",
-        "Cosine similarity compares direction while Euclidean distance measures straight-line separation. Use a metric appropriate to the embedding model and validate with known relevant results."
+        "Why can a vector search find a related description even if the exact words differ?",
+        "Embeddings represent relationships numerically. A search compares the query representation with stored vectors, so related meanings can match despite different wording. Read the returned record to confirm it answers the question."
       ],
       [
-        "Why use approximate nearest-neighbour search?",
-        "It can reduce latency on large collections while potentially missing relevant neighbours. Compare speed and retrieval recall against an exact baseline."
+        "What does indexing embeddings contribute to a vector database?",
+        "An index organises stored vectors so that the database can find similar items quickly. This matters when an application needs to search a large collection while a user waits for a reply."
       ],
       [
         "What is a hybrid search example?",
@@ -469,7 +469,7 @@ const revision = {
         "Inspect the actual passages supplied. Missing evidence points to retrieval or document preparation. If the correct evidence was present, isolate it and test whether the model applies the exception correctly."
       ],
       [
-        "How do you measure retrieval separately?",
+        "In 50 questions, a RAG system retrieved the correct clause 40 times and used it correctly in 32 of those 40 cases. What is the retrieval success rate?",
         "Check whether the required passage was retrieved for each question. In the interview example, 40 of 50 questions retrieve the right clause (80%). Of those 40, the system uses 32 correctly (80%). Across all questions, 32 of 50 succeed (64%)."
       ]
     ]
@@ -527,8 +527,8 @@ const revision = {
         "The provider can handle part of the call and result loop internally. The application still needs appropriate permissions, evidence of completion and handling for failures."
       ],
       [
-        "How would you prevent a repeated payment after a timeout?",
-        "Require approval, preserve a transaction reference and check status before retrying. Where supported, use an idempotency key so repeated requests do not create duplicate payments."
+        "Who executes a tool call in traditional and embedded tool calling?",
+        "In a traditional setup the application receives the proposed call, runs the tool and returns the result to the model. With embedded tool calling, the service can manage that execution loop internally."
       ]
     ]
   },
@@ -713,8 +713,8 @@ const revision = {
         "Computation spent while answering, as distinct from earlier training. Trying and comparing several solutions can help hard tasks but also increases latency and expense."
       ],
       [
-        "When is a more expensive model worthwhile?",
-        "Compare marginal savings from fewer errors and less review with extra model cost and delay. Route difficult exceptions to the stronger model if routine tasks show little benefit."
+        "A reasoning model costs €0.20 extra per case and reduces error probability by two percentage points. At €30 per error, what is the expected net saving per case before other costs?",
+        "The expected reduction in error costs is 0.02 × €30 = €0.60 per case. Subtracting €0.20 leaves €0.40 per case before other costs. Check whether the lower error rate holds on comparable tasks."
       ],
       [
         "How would you verify a multi-step recommendation?",
@@ -800,24 +800,24 @@ const revision = {
         "Use the same tasks, evidence, tool access and scoring. Repeat stochastic outputs and report variation. State when comparing full applications instead of isolated models."
       ],
       [
-        "A classifier misses all 10 frauds in 1,000 transactions. Can accuracy still be high?",
+        "Among 1,000 transactions, 10 are fraudulent. Why is 99% accuracy misleading for a model that labels every transaction legitimate?",
         "Predicting every transaction as legitimate yields 990 correct predictions, or 99% accuracy, and zero fraud recall. Use metrics aligned with the cost of missed cases."
       ],
       [
-        "We flag 40 claims, 12 are true positives and 15 claims were actually invalid. What are precision and recall?",
-        "Precision is 12 out of 40, or 30%. Recall is 12 out of 15, or 80%. We investigate 28 false alarms and miss three invalid claims."
+        "Of 1,000 transactions, 20 are fraudulent. A model flags 50 and catches 15 frauds. What are its recall and accuracy?",
+        "Recall is 15 out of 20, or 75%. The model misses 5 frauds and wrongly flags 35 legitimate transactions. It classifies 960 of 1,000 correctly, so accuracy is 96%."
       ],
       [
         "What does perplexity measure?",
         "It summarises how surprising observed tokens are to the model. Lower perplexity indicates stronger prediction on comparable text with compatible tokenisation. It does not directly measure business usefulness or factual accuracy."
       ],
       [
-        "How would you choose between high precision and high recall?",
-        "Estimate the consequences of false alarms and missed cases, and account for review capacity. Compare thresholds on representative validation data before confirming on a held-out test."
+        "Model A scores 90% and model B scores 70% on the same accuracy benchmark. What can you conclude before choosing a model?",
+        "A scored 20 percentage points higher on this test. Check whether the examples reflect the intended task and its important exceptions. The ranking could change on different work."
       ],
       [
-        "How can a benchmark become misleading over time?",
-        "Training overlap may inflate results. New documents, policies or transaction patterns can reduce performance after deployment. Refresh the evaluation and monitor real outcomes."
+        "How can a benchmark stop distinguishing useful differences between models?",
+        "It may miss rare cases or reward models that have become too specialised for its tasks. If several models reach the highest possible score, the benchmark needs harder or different tasks to distinguish them."
       ]
     ]
   },
@@ -849,8 +849,8 @@ const revision = {
         "Reverse the order of the same pair and compare equally correct short and long answers. Look for systematic preference shifts unrelated to the rubric."
       ],
       [
-        "What is self-preference in AI evaluation?",
-        "A model may favour outputs similar to its own style. Hide author labels, include diverse candidate models and compare with independent human evaluations."
+        "What is self-enhancement bias in an LLM judge?",
+        "A judge may favour an answer it generated itself. Compare how it rates its own and other answers against independent assessments of quality. A similar writing style alone does not establish this bias."
       ]
     ]
   },
@@ -862,12 +862,12 @@ const revision = {
         "A reviewer needs to know which factors influenced the alert and what to verify. An explanation can reveal a data error or a misleading proxy before action is taken."
       ],
       [
-        "What should you ask before trusting a prediction?",
-        "Is the input accurate, does the model perform well on comparable cases and does the explanation faithfully describe this decision? Each requires distinct evidence."
+        "Which three aspects of explainable AI does IBM identify?",
+        "Prediction accuracy concerns how often predictions are right. Traceability helps follow how an output was produced. Decision understanding helps people interpret the reasons behind the decision."
       ],
       [
-        "How does LIME explain a prediction?",
-        "It perturbs the input, observes nearby predictions and fits a simple local approximation weighted by proximity. Results depend on plausible perturbations and may not describe the model globally."
+        "How can LIME help a reviewer understand a single prediction?",
+        "LIME provides a local explanation of which features influenced a particular prediction, such as a transaction being flagged. That explanation concerns the individual case and need not describe every prediction."
       ],
       [
         "How does DeepLIFT assign contributions?",
@@ -899,8 +899,8 @@ const revision = {
         "If the generator deliberately inserts a duplicate, the correct label is known by construction. Avoid leaving obvious artefacts that let the model recognise the simulation instead of the problem."
       ],
       [
-        "Can oversampling rare groups guarantee fairness?",
-        "Greater representation can improve coverage but artificial cases may reproduce stereotypes. Check group-specific errors on independent real records and consider the actual base rates."
+        "Why might synthetic data reduce bias yet still fail to represent real cases?",
+        "Generating examples can improve coverage of situations missing from the original data. The generator can still miss unexpected events or reproduce biased assumptions. Check performance against real cases."
       ],
       [
         "What is a realism gap?",
@@ -924,12 +924,12 @@ const revision = {
         "Compare an existing workflow, a simple rule or script and an AI-assisted alternative. Interpretation of varied documents may benefit more than exact arithmetic."
       ],
       [
-        "How do you estimate cost per correct outcome?",
-        "Add model, integration, review and error costs over a common period and divide by correct completed cases. A low price per request can conceal expensive rework."
+        "A tool saves two minutes per invoice across 3,000 invoices a month. Checking takes 40 hours per month. At €25 per hour, what is the monthly value of the remaining time before fees?",
+        "At two minutes each, 3,000 invoices save 100 hours. Checking leaves 60 hours, worth €1,500 in capacity at €25 per hour. This becomes a cash saving only if spending actually falls."
       ],
       [
-        "What four questions help screen a business use case?",
-        "Is there meaningful business value? Can the technology perform the task? Can it integrate with available data and systems? Can staff operate and supervise it? Treat these as practical screening questions."
+        "Which four considerations does IBM use to assess a generative AI use case?",
+        "Needs, capabilities, integration and skills. Could existing technology meet the need at lower cost? Does the organisation have the required capabilities? How would the solution fit existing systems? Does the team have the skills to use it?"
       ],
       [
         "How would you test integration before rollout?",
@@ -953,7 +953,7 @@ const revision = {
         "The person relying on the output must check it before acting. An assistant can draft a convincing answer without having the knowledge or context needed to justify it."
       ],
       [
-        "What would you check first after an incorrect answer?",
+        "What would you check first if an assistant gives an unexpected response?",
         "State what was expected and inspect the exact information the assistant received. Test whether supplying the missing evidence, changing its placement or clarifying the instruction fixes the problem."
       ]
     ]
