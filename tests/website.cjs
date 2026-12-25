@@ -23,6 +23,12 @@ assert.match(repaired.question,/50 questions/);
 assert.match(repaired.question,/40 times/);
 assert.match(repaired.question,/32 of those 40/);
 assert.equal(run("Object.values(completeCases).every(q=>q.split('?').length===2 && q.endsWith('?'))"),true);
+assert.equal(run("Object.keys(completeCases).length"),8);
+assert.equal(run("Object.entries(completeCases).every(([k,q])=>q===sections.get(k).ask)"),true);
+assert.equal(run("completeCases['I08-4']"),undefined);
+assert.match(run("sections.get('I01-3').answer"),/Data, architecture and training/);
+assert.match(run("sections.get('I20-5').answer"),/75%.*96%/);
+assert.match(run("sections.get('I24-4').answer"),/Needs, capabilities, integration and skills/);
 const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
 (async()=>{
   assert.equal(requests.length,0);
