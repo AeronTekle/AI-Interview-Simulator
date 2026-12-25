@@ -160,7 +160,7 @@ const cases=[
     [
       "I14",
       "A payment request times out. How should the workflow recover?",
-      "Record a stable transaction reference and check the authoritative payment status before retrying. Reuse an idempotency key if the service supports it. Escalate unresolved cases with the prior steps recorded. Test repeated requests and delayed responses before deployment.",
+      "Pause the workflow and check the payment status in the system that processes it. If the result is unclear, send the case and its history to a person for review. A timeout alone does not establish that the payment failed.",
       "What would you monitor?",
       "Track duplicates, unresolved cases, recovery time and manual overrides alongside throughput."
     ]
@@ -186,10 +186,10 @@ const cases=[
     ],
     [
       "I20",
-      "Of 1,000 transactions, 20 are fraudulent. We flag 50 and catch 15 frauds. How good is that?",
-      "Precision is 15 divided by 50, or 30%. Recall is 15 divided by 20, or 75%. We missed five frauds and sent 35 legitimate transactions to review. A system that never flags anything has 98% accuracy here but catches no fraud. I would compare costs of missed fraud with investigation capacity.",
-      "What happens if we lower the threshold?",
-      "We usually flag more transactions. Recall may improve while precision and review capacity can suffer."
+      "Of 1,000 transactions, 20 are fraudulent. A model flags 50 and catches 15 frauds. What are its recall and accuracy?",
+      "Recall is 15 out of 20, or 75%. The model misses 5 frauds and wrongly flags 35 legitimate transactions. It classifies 960 of 1,000 correctly, so accuracy is 96%.",
+      "Why could a model with higher accuracy be less useful here?",
+      "Calling all 1,000 transactions legitimate gives 98% accuracy but misses all 20 frauds. Its recall is zero."
     ],
     [
       "I22",
