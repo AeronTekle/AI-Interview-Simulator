@@ -19,7 +19,7 @@ const Interview = (() => {
     const cards=[courseCards[id]];
     if(step===1)cards.push(courseCards[cards[0].related]);
     if(!point||q.length<14||q.length>420||!/^([^?]+)\?$/.test(q)||
-       /https?:|www\.|\b(feedback|correct answer|incorrect answer|well done|good job|great answer|you are right|you are wrong|you are correct|you are incorrect|you missed|you should have|that's correct|that's incorrect|actually,|your score|rating:)\b/i.test(q)||
+       /https?:|www\.|\b(feedback|well done|good job|great answer|you are right|you are wrong|you are correct|you are incorrect|you missed|you should have|that's correct|that's incorrect|actually,|your score|rating:)\b/i.test(q)||
        !cards.some(c=>c.terms.some(t=>norm(q).includes(norm(t))))||
        (first&&(norm(q)===norm(first.question)||obj.point===first.point)))throw Error('format');
     return {question:q,point:point.code};
