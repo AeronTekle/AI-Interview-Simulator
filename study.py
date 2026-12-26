@@ -39,18 +39,46 @@ def captions(key):
         raise ValueError("No timestamped captions for " + key)
     return rows
 
+# Starts checked against the assigned recordings' caption text. These support
+# the concept, not necessarily every detail of a practice scenario.
+PASSAGES = {
+    "K-12": "26:28",
+    "I04-6": "10:10", "I04-10": "10:27",
+    "I05-1": "1:06", "I05-2": "1:43",
+    "I06-1": "2:49", "I06-3": "5:21", "I06-6": "8:13",
+    "I06-8": "6:55", "I06-9": "9:28",
+    "I09-3": "4:04", "I09-4": "4:08", "I09-5": "4:35", "I09-9": "4:13",
+}
+
+def excerpt(key, at, rows):
+    print("Caption start", at, link(key, at))
+    for stamp, text in rows:
+        if 0 <= seconds(stamp) - seconds(at) < 60:
+            print(f"[{stamp}] {text}")
+
 def show(code):
     c = SECTIONS[code]
-    key, at = c['topic'], c['at']
-    print(code, STUDY[key]['title'], '· Topic reference', at)
-    print(c['ask'], c['answer'], link(key, at), sep='\n')
-    if key in CARDS:
-        lines = [text for stamp, text in captions(key)
-                 if -8 <= seconds(stamp) - seconds(at) < 48]
-        if lines:
-            print("Local topic excerpt", " ".join(lines))
+    key = c['topic']
+    print(code, STUDY[key]['title'])
+    print(c['ask'], c['answer'], sep='\n')
+    if key not in CARDS:
+        print(c['at'], link(key, c['at']))
+        return
+    rows = captions(key)
+    at = PASSAGES.get(code)
+    if at and (not rows or any(t == at for t, _ in rows)):
+        if rows:
+            excerpt(key, at, rows)
         else:
-            print("Study notes only for this passage.")
+            print("Reviewed passage", at, link(key, at))
+    else:
+        print("Topic only", CARDS[key]['source'].split('&t=')[0])
+
+def cite(key, at):
+    rows = captions(key)
+    if not any(t == at for t, _ in rows):
+        raise SystemExit("No matching caption start. Use a topic link without a time.")
+    excerpt(key, at, rows)
 
 def ranked(query, records, limit):
     wanted = terms(query)
@@ -80,12 +108,12 @@ def search(query):
             for t, text in rows[i:i+100]:
                 if seconds(t) >= at+55:
                     break
-                chunk.append(text)
+                chunk.append(f"[{t}] {text}")
             passage = " ".join(chunk)
             windows.append(((key, stamp, passage), passage))
     matches = ranked(query, windows, 2)
     for key, stamp, text in matches:
-        print("Local passage", key, CARDS[key]["title"], stamp, link(key, stamp))
+        print("Search window (choose a caption below)", key, CARDS[key]["title"], stamp)
         print(text)
     if not hits and not matches:
         print("No match. Use a course term or a section code.")
@@ -99,7 +127,9 @@ if __name__ == "__main__":
             print(k, "last caption starts at", captions(k)[-1][0])
     elif len(args) == 2 and args[0] == "section" and args[1].upper() in SECTIONS:
         show(args[1].upper())
+    elif len(args) == 3 and args[0] == "cite" and args[1].upper() in CARDS:
+        cite(args[1].upper(), args[2])
     elif len(args) >= 2 and args[0] == "search":
         search(" ".join(args[1:]))
     else:
-        raise SystemExit('Use check, section I04-4 or search "context window"')
+        raise SystemExit('Use check, section I04-4, cite I06 9:28 or search "context window"')

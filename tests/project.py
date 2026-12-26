@@ -57,3 +57,24 @@ with tempfile.TemporaryDirectory() as tmp:
     assert fake('I04',600).count(' line')==60
     assert 31<=fake('K',13000).count(' line')<=62
 print('Source fallback, caption windows and transcript export verified.')
+
+# A topic offset is not evidence for every question in that topic.
+for code, stamp in study.PASSAGES.items():
+    key = study.SECTIONS[code]['topic']
+    rows = study.captions(key)
+    if rows:
+        assert any(t == stamp for t, _ in rows), code
+with contextlib.redirect_stdout(io.StringIO()) as refs:
+    study.show("I05-1")
+    study.show("I06-9")
+assert "&t=66s" in refs.getvalue() and "&t=568s" in refs.getvalue()
+with contextlib.redirect_stdout(io.StringIO()) as generic:
+    study.show("I04-8")
+assert "&t=" not in generic.getvalue()
+try:
+    study.cite("I06", "99:59")
+except SystemExit:
+    pass
+else:
+    raise AssertionError("Invalid caption time accepted")
+print("Checked section references and untimed fallback.")
