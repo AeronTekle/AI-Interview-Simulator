@@ -1,5 +1,6 @@
 knowledge/transcripts/
 practice/
+.venv/
 .env*
 .DS_Store
 __pycache__/
