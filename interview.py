@@ -18,6 +18,13 @@ ROUTES = [
     ("Anomaly detection", "I02 I18 I22 I20 I24"),
 ]
 
+# One Anthropic module per route, so that every interview also covers that course.
+MODULES = {1: 4, 2: 5, 3: 3, 4: 1, 5: 2, 6: 6}
+LONG = 20 * 60      # Longer videos are read in five-minute windows.
+WINDOW = (60, 240)  # Seconds before and after a chosen point.
+# Further points in Karpathy's lecture. One is added at random so that rounds differ.
+KARPATHY = ["12:10", "1:00:29", "1:23:28", "2:10:12", "2:51:20", "3:03:50", "3:10:43", "3:15:32"]
+
 def seconds(stamp):
     total = 0
     for part in stamp.split(":"):
@@ -35,13 +42,25 @@ def read_card(key):
     vid = card["source"].split("v=")[1].split("&")[0]
     if "Video ID: " + vid not in body.splitlines()[:5]:
         raise ValueError("Check caption ID for " + key)
-    at = seconds(card["time"])
-    excerpt = [line for line in body.splitlines()
-               if (m := re.match(r"^\[([0-9:]+)\]", line))
-               and at - 12 <= seconds(m[1]) <= at + 42]
+    rows = [(seconds(m[1]), line) for line in body.splitlines()
+            if (m := re.match(r"^\[([0-9:]+)\]", line))]
+    if not rows:
+        raise ValueError("No timestamped captions for " + key)
+    points = [seconds(card["time"])]
+    if rows[-1][0] > LONG:
+        if key == "K":
+            points.append(seconds(random.choice(KARPATHY)))
+        excerpt = [line for at, line in rows
+                   if any(p - WINDOW[0] <= at <= p + WINDOW[1] for p in points)]
+    else:
+        excerpt = [line for _, line in rows]
     if not excerpt:
         raise ValueError("No matching caption segment for " + key)
     print("Local captions\n" + "\n".join(excerpt))
+
+def read_module(number):
+    course = (KB / "course.md").read_text(encoding="utf-8")
+    print("Anthropic module", re.search(rf"^{number}\. .+$", course, re.M)[0])
 
 def save(src):
     folder = ROOT / "practice"
@@ -79,6 +98,7 @@ if __name__ == "__main__":
         print(number, topic)
         for key in dict.fromkeys(["K"] + keys.split()):
             read_card(key)
+        read_module(MODULES[number])
     elif len(args) == 2 and args[0] == "read":
         read_card(args[1].upper())
     elif len(args) == 2 and args[0] == "save":

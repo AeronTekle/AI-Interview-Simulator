@@ -18,14 +18,18 @@ const context=vm.createContext({document,window:{},AbortSignal,Blob,URL:{createO
   }});
 const run=code=>vm.runInContext(code,context);
 for(const file of ['course.js','interview.js','revision.js','app.js'])run(read(file));
-const repaired=run("visibleQuestion({point:'I09-7',question:'The system retrieved 40 clauses and used 32. What was retrieval success?'})");
-assert.match(repaired.question,/50 questions/);
-assert.match(repaired.question,/40 times/);
-assert.match(repaired.question,/32 of those 40/);
-assert.equal(run("Object.values(completeCases).every(q=>q.split('?').length===2 && q.endsWith('?'))"),true);
-assert.equal(run("Object.keys(completeCases).length"),8);
-assert.equal(run("Object.entries(completeCases).every(([k,q])=>q===sections.get(k).ask)"),true);
-assert.equal(run("completeCases['I08-4']"),undefined);
+const show=(point,question,later)=>run(`visibleQuestion(${JSON.stringify({point,question})},${later})`).question;
+// Question 1 uses the complete case. A follow-up keeps the adaptive wording and gains the missing figures.
+assert.equal(show('I09-7','What was retrieval success?',false),run("sections.get('I09-7').ask"));
+const adaptive=show('I09-7','You said retrieval guarantees accuracy. What do these RAG results show?',true);
+assert.match(adaptive,/50 questions.*40 times.*32 of those 40/);
+assert.match(adaptive,/You said retrieval guarantees accuracy/);
+assert.equal(show('I09-7','If 99 of 100 answers failed, what would you check?',true),run("sections.get('I09-7').ask"));
+assert.equal(show('I08-4','Why does vector search help?',true),'Why does vector search help?');
+assert.equal(run("Object.keys(caseFacts).length"),8);
+assert.equal(run("Object.entries(caseFacts).every(([k,f])=>sections.has(k)&&!f.includes('?')&&[...figures(sections.get(k).ask)].every(n=>figures(f).has(n)))"),true);
+assert.equal(run("readable('Review note I09-6 now.')"),'Review note “A RAG answer is wrong. What should you check first?” now.');
+assert.match(run("sections.get('A1-5').answer"),/Sycophancy.*Verbosity.*Over-caution/);
 assert.match(run("sections.get('I01-3').answer"),/Data, architecture and training/);
 assert.match(run("sections.get('I20-5').answer"),/75%.*96%/);
 assert.match(run("sections.get('I24-4').answer"),/Needs, capabilities, integration and skills/);
@@ -46,7 +50,7 @@ const submit=()=>ui.answerForm.onsubmit({preventDefault(){}});
       if(Interview.build(task).context.history.length!==2)throw Error('History missing');
     }
   `);
-  assert.equal(run('sections.size'),222);ui.topic.value='I04';ui.topic.onchange();ui.focus.value='I04-1';await Promise.all([ui.start.onclick(),ui.start.onclick()]);
+  assert.equal(run('sections.size'),284);ui.topic.value='I04';ui.topic.onchange();ui.focus.value='I04-1';await Promise.all([ui.start.onclick(),ui.start.onclick()]);
   assert.equal(requests.length,1);assert.equal(requests[0].focus,'I04-1');assert.equal(ui.question.textContent,q1.question);
   assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I04-1',question:'Which planet has rings?'})"));
   assert.throws(()=>run("Interview.parse({topic:'I04',answers:[],questions:[]},{point:'I02-1',question:'How big is a context window?'})"));

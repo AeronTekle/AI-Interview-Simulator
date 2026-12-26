@@ -341,10 +341,15 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Getting started",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 1",
-    "notes": "When a response surprises you, first identify the behaviour you expected. Separate what the model learned in training, the assistant behaviour shaped by examples and feedback, and what the current application supplied. A fluent response can still be factually wrong. Check the actual input before deciding where the failure occurred.",
+    "notes": "Generative AI creates new content, while a spam filter or fraud classifier sorts existing content. The course describes generative AI through four properties: Next Token Prediction, Knowledge, Working Memory and Steerability. Each property is a continuum because the same mechanism produces both the capability and the limitation. Calibrated trust means locating the task on each continuum and matching the checks to it. Pretraining produces a document completer that predicts what comes next. Fine-tuning uses human judgements to turn it into an assistant that treats input as a request. Those judgements can leave four fingerprints: sycophancy, verbosity, over-caution and stated confidence that does not match reliability.",
     "check": "",
     "related": "I01",
     "terms": [
+      "four properties",
+      "generative AI",
+      "pretraining",
+      "fine-tuning",
+      "sycophancy",
       "training",
       "model behaviour",
       "model behavior",
@@ -356,23 +361,27 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Next Token Prediction",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 2",
-    "notes": "At each step the model assigns probabilities to possible next tokens. A decoding method selects one and the sequence grows. Sampling can produce different wording from the same input. A familiar pattern can also lead to a convincing but unsupported continuation. Repeating an answer does not verify it.",
+    "notes": "The model writes an answer piece by piece from what tends to follow what. It is closer to a very advanced autocomplete than to a search engine. Tasks that resemble familiar patterns, such as summarizing or reformatting, sit in the capability zone. Novel territory and tasks that must separate true from plausible sit in the limitation zone. Fabrication concentrates in specific details such as names, dates, statistics, citations, URLs and quotes. Sampling means the same prompt can give different answers. Citations, uncertainty signals, constrained generation and a separate verification step reduce the risk.",
     "check": "",
     "related": "K",
     "terms": [
       "next token",
       "next-token",
-      "token prediction"
+      "token prediction",
+      "fabrication",
+      "fabricated",
+      "sampling"
     ]
   },
   "A3": {
     "title": "AI Capabilities and Limitations · Knowledge",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 3",
-    "notes": "Distinguish information represented in trained weights from evidence supplied for this request. A model may explain a familiar term while missing a recent change. Check whether the relevant source was available, whether it was current and whether the answer follows from it. Providing a source changes the input without retraining the model.",
+    "notes": "Without tools, what the model knows comes from its training data and stops at the knowledge cutoff. It is strongest on topics that appeared frequently, consistently and recently within that data. It is weakest on rare, local, niche, contested or later topics. Typical failures are stale facts, uneven coverage, inherited bias about what is normal and source amnesia. Source amnesia means the model cannot reliably say where a claim came from. Web search, retrieval and tool use give the model information it was never trained on.",
     "check": "",
     "related": "I09",
     "terms": [
+      "knowledge cutoff",
       "knowledge",
       "training data",
       "outdated information",
@@ -383,7 +392,7 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Working Memory",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 4",
-    "notes": "The current context has a finite token budget. Instructions, previous messages, retrieved passages and room for the reply all matter. A missing clause and a visible clause that the model overlooked can produce the same error. Compare the original input with a shorter version containing the same clause and its exceptions.",
+    "notes": "The model can attend only to what is inside its context window, which has a fixed size. This property has a cliff where the others degrade gradually. Material beyond the limit can be cut off without a warning. Even material that fits can be missed when it sits in the middle of a long input. Put a critical instruction near the start and repeat it near the end. A correction changes the current context and does not teach the model. Memory features, compaction, projects, skills and larger windows push the limit out.",
     "check": "",
     "related": "I04",
     "terms": [
@@ -395,7 +404,7 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Steerability",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 5",
-    "notes": "An instruction can influence the task, wording and format of an answer. It cannot supply an absent fact. Keep the evidence fixed, make the required behaviour explicit and compare the results. Check factual support separately from compliance with the requested format.",
+    "notes": "The model follows an instruction by continuing a pattern, so a gap can remain between the words and the intent. Control is tightest for short, concrete instructions that can be checked, such as a table or a word limit. Control is loosest for long reasoning chains, abstract requests and exact calculation. Letter over spirit means the instruction was followed literally while the purpose was missed. Reasoning drift means a small early error grows through later steps. State the goal as well as the format, insert checkpoints and send calculations to code. Instructions hidden in a document can also be followed, which is prompt injection.",
     "check": "",
     "related": "I10",
     "terms": [
@@ -408,10 +417,11 @@ const courseCards = {
     "title": "AI Capabilities and Limitations · Putting it all together and next steps",
     "source": "https://www.coursera.org/learn/ai-capabilities-and-limitations",
     "time": "Module 6",
-    "notes": "Several properties can contribute to one failure. A plausible answer may reflect a familiar pattern, missing knowledge, overlooked evidence or an unclear instruction. Change one condition at a time and inspect the effect. A single improved answer is evidence to investigate, not proof of a reliable fix.",
+    "notes": "Most real failures come from two properties meeting, and naming the pair points to the fix. Next Token Prediction with Knowledge gives invented details, so verify them or ground the answer in sources. Working Memory with Steerability gives drift in a long conversation, so supply the key constraints again or start fresh. Next Token Prediction with Steerability gives confident reasoning with compounding errors, so show the steps or use code. Working Memory with Next Token Prediction builds fluently on bad input, so curate the context. Knowledge with Steerability can accept a false premise, so invite disagreement. Working Memory with Knowledge can blend a document with training, so state which source takes priority.",
     "check": "",
     "related": "I05",
     "terms": [
+      "two properties",
       "missing context",
       "unsupported claim",
       "failure",

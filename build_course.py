@@ -34,12 +34,12 @@ I21 I20 AI judge|LLM judge|LLM as a judge|LLM-as-a-judge|automated grader|gradin
 I22 I14 explainability|explainable AI|feature contribution|model explanation
 I23 I20 synthetic data|synthetic example|synthetic invoice|synthetic record
 I24 I06 AI use case|AI project|business need|automation|business problem
-A1 I01 training|model behaviour|model behavior|assistant behaviour|assistant behavior
-A2 K next token|next-token|token prediction
-A3 I09 knowledge|training data|outdated information|current policy
+A1 I01 four properties|generative AI|pretraining|fine-tuning|sycophancy|training|model behaviour|model behavior|assistant behaviour|assistant behavior
+A2 K next token|next-token|token prediction|fabrication|fabricated|sampling
+A3 I09 knowledge cutoff|knowledge|training data|outdated information|current policy
 A4 I04 working memory|context window
 A5 I10 steerability|instruction|prompt
-A6 I05 missing context|unsupported claim|failure|AI error|incorrect answer|wrong answer""".splitlines()
+A6 I05 two properties|missing context|unsupported claim|failure|AI error|incorrect answer|wrong answer""".splitlines()
 cards={m['id']:{k:m[k] for k in ('title','source','time','notes','check')} for m in materials}
 assert len(cards)==len(routes)==31
 for row in routes:

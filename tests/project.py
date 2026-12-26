@@ -4,8 +4,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import interview as p
 import study
-assert len(study.SECTIONS)==222 and len(study.STUDY)==31
-assert len({c['ask'] for c in study.SECTIONS.values()})==222
+assert len(study.SECTIONS)==284 and len(study.STUDY)==31
+assert len({c['ask'] for c in study.SECTIONS.values()})==284
 with contextlib.redirect_stdout(io.StringIO()) as matches:
     study.search("context window")
 assert "context window" in matches.getvalue().lower()
@@ -20,6 +20,10 @@ for key in p.CARDS:
     with contextlib.redirect_stdout(buf):
         p.read_card(key)
     assert p.CARDS[key]['time'] in buf.getvalue()
+assert set(p.MODULES)==set(range(1,7)) and set(p.MODULES.values())==set(range(1,7))
+with contextlib.redirect_stdout(io.StringIO()) as buf:
+    for m in p.MODULES.values():p.read_module(m)
+assert buf.getvalue().count('Anthropic module')==6
 print("25 video cards and 6 routes verified.",len(list((p.KB/'transcripts').glob('*.txt'))),"caption files.")
 with tempfile.TemporaryDirectory() as tmp:
     p.ROOT=Path(tmp)
@@ -41,4 +45,15 @@ with tempfile.TemporaryDirectory() as tmp:
     try:p.save(f)
     except ValueError:pass
     else:raise AssertionError('Blank answer accepted')
-print('Source fallback and transcript export verified.')
+
+    # A short video is read in full. A long one is read around the chosen points.
+    p.KB=p.ROOT/'knowledge'
+    folder=p.KB/'transcripts'; folder.mkdir(parents=True)
+    def fake(key,length):
+        vid=p.CARDS[key]['source'].split('v=')[1].split('&')[0]
+        (folder/(key+'.txt')).write_text('Video ID: '+vid+'\n'+'\n'.join(f'[{t//60}:{t%60:02}] line{t}' for t in range(0,length,10)))
+        with contextlib.redirect_stdout(io.StringIO()) as out:p.read_card(key)
+        return out.getvalue()
+    assert fake('I04',600).count(' line')==60
+    assert 31<=fake('K',13000).count(' line')<=62
+print('Source fallback, caption windows and transcript export verified.')

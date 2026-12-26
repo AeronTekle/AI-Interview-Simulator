@@ -190,6 +190,26 @@ const revision = {
       [
         "A model gives a fluent explanation of a wrong invoice total. How would you locate the error?",
         "Compare the original rows with the extracted data, any filters and the records supplied to the model. If the rows match, recompute the total and check the final wording. Fix the first discrepancy you find and test again."
+      ],
+      [
+        "Whose answers is a chat assistant imitating after fine-tuning on conversations?",
+        "Human labelers who wrote ideal responses by following the company's labeling instructions, often with help from a model. Karpathy describes the reply as a simulation of such a labeler. The answer reflects their guidelines and is not an independent authority."
+      ],
+      [
+        "Why does it help to paste a contract into the chat instead of asking the model to remember it?",
+        "Karpathy calls knowledge in the parameters a vague recollection and the context window working memory. Text in the context is directly available to the model. You should still check the summary against the contract."
+      ],
+      [
+        "What did AlphaGo show about reinforcement learning compared with imitation?",
+        "A model that only imitated expert players levelled off below the very best. With reinforcement learning the system could go beyond human play. Its move 37 was one a human would very rarely choose, yet it turned out to be brilliant."
+      ],
+      [
+        "Why is it harder to use reinforcement learning for writing than for arithmetic?",
+        "An arithmetic answer can be checked automatically against a known result. A joke, poem or summary has no single correct answer, and people cannot score every attempt. Reinforcement learning from human feedback trains a reward model to imitate their rankings instead."
+      ],
+      [
+        "What does Karpathy mean by a Swiss cheese model of AI capabilities?",
+        "Models are very strong across many fields but have unexpected holes. One can solve olympiad problems and still get 9.11 against 9.9 wrong. Use the model for a first draft, check its work and remain responsible for the result."
       ]
     ]
   },
@@ -219,6 +239,10 @@ const revision = {
       [
         "How would you measure the value of automated drafting?",
         "Compare the time and total cost of producing an approved reply against the current process. Count fact corrections and escalations as well as drafting speed."
+      ],
+      [
+        "Which three business applications of language models does IBM mention?",
+        "Customer service chatbots that handle routine queries and free people for complex issues. Content creation, such as articles and emails. Software development, where a model helps to generate and review code. Each output still needs a check that suits its use."
       ]
     ]
   },
@@ -252,6 +276,18 @@ const revision = {
       [
         "Would you use generative AI to compute VAT on validated amounts?",
         "Apply the relevant rule with deterministic arithmetic. A model could help identify a product description, with ambiguous classifications referred for review."
+      ],
+      [
+        "How did expert systems differ from machine learning?",
+        "Expert systems became popular in the 1980s and 1990s and relied on knowledge that people programmed. Machine learning finds patterns in the data it receives, without someone writing each rule. It became widely popular in the 2010s."
+      ],
+      [
+        "What two kinds of task does IBM highlight for machine learning?",
+        "Predicting what comes next from patterns, and spotting outliers that do not fit. More training data can make predictions more confident. An unusual supplier payment is a finance example of an outlier. It is a reason to investigate, not proof of fraud."
+      ],
+      [
+        "Does generative AI only repeat existing content?",
+        "IBM compares it with music. The notes already exist, but a new combination can still be a new song. Models generate content from learned patterns in a similar way. The same ability can be misused for deepfakes, such as a voice saying something the person never said."
       ]
     ]
   },
@@ -314,6 +350,18 @@ const revision = {
       [
         "What can go wrong when including an entire document archive?",
         "Old versions can conflict, unrelated text can distract and restricted content could be exposed. Filter permissions and dates first. Keep clauses together with applicable exceptions."
+      ],
+      [
+        "Roughly how many tokens does a 100-word English text use?",
+        "About 150. IBM gives a rule of thumb of 1.5 tokens per English word. The exact number depends on the tokenizer and the text, so measure it when the limit matters."
+      ],
+      [
+        "An input doubles in length. What happens to the processing power it needs?",
+        "It needs about four times as much, because compute grows quadratically with the length of the sequence. The model works out relationships between the tokens. A long context therefore costs more and can take longer, even when it fits."
+      ],
+      [
+        "Why can a longer context window create a safety problem?",
+        "It gives an attacker more room. Harmful instructions can be hidden deep in a long input, where safety mechanisms find them harder to detect. This can make the model more vulnerable to jailbreaking."
       ]
     ]
   },
@@ -347,6 +395,14 @@ const revision = {
       [
         "How would you demonstrate appropriate abstention?",
         "Include examples of both supported and unanswerable questions, with the expected missing-value behaviour. Check on unseen inputs that valid answers are still given."
+      ],
+      [
+        "Which three common causes of hallucination does IBM describe?",
+        "Data quality, because training text contains errors and gaps. The generation method, because it trades accuracy against qualities such as creativity. Input context, because an unclear or contradictory prompt can mislead the model. Users can directly improve the last one."
+      ],
+      [
+        "What can you change in a prompt to reduce hallucinations?",
+        "Be clear and specific about the information you need. Multi-shot prompting also helps, because several examples show the expected format or context. A lower temperature gives more focused answers. None of these guarantees accuracy, so check the facts."
       ]
     ]
   },
@@ -380,6 +436,14 @@ const revision = {
       [
         "How would you monitor such a hybrid system?",
         "Evaluate extraction errors, rule failures, overrides and review time separately. An accurate rule cannot repair an amount the model misread."
+      ],
+      [
+        "Why does IBM's hybrid refund process run the rules before the agent?",
+        "Rules are cheap and quick, and most requests are clear cut. The engine approves or declines those directly. Only cases it cannot decide, such as free text or a photo of a damaged item, are escalated to the agent."
+      ],
+      [
+        "What should happen after an agent recommends approving a large refund?",
+        "The recommendation passes through deterministic guardrails before the final decision. Above a set threshold it goes to a person. Below it, the process can continue automatically. The highest human attention is kept for the highest stakes."
       ]
     ]
   },
@@ -438,6 +502,10 @@ const revision = {
       [
         "What is a hybrid search example?",
         "Filter by country and effective date, use keyword matching for a policy code and semantic search for related phrases. Check that the selected text actually addresses the question."
+      ],
+      [
+        "Which three benefits does IBM give for a dedicated vector database?",
+        "Flexibility, because it can hold unstructured data such as text, images and speech. Scalability, because it can grow to millions or billions of vectors. Speed, because indexed vectors can be queried with low latency."
       ]
     ]
   },
@@ -471,6 +539,18 @@ const revision = {
       [
         "In 50 questions, a RAG system retrieved the correct clause 40 times and used it correctly in 32 of those 40 cases. What is the retrieval success rate?",
         "Check whether the required passage was retrieved for each question. In the interview example, 40 of 50 questions retrieve the right clause (80%). Of those 40, the system uses 32 correctly (80%). Across all questions, 32 of 50 succeed (64%)."
+      ],
+      [
+        "Which two weaknesses of language models does IBM's moon example show?",
+        "The answer had no source, and it was out of date. RAG addresses both by retrieving current content before generating. You can update the data store without retraining the model, and the answer can point to evidence."
+      ],
+      [
+        "What are the three parts of a prompt in a RAG system?",
+        "An instruction to use the retrieved material, the retrieved content itself and the user's question. The model generates its answer only after these are combined. This makes it possible to give evidence for the response."
+      ],
+      [
+        "When should a RAG system answer “I don't know”?",
+        "When the data store cannot reliably support an answer. That is better than a believable invention. A weak retriever can cause the opposite problem, where a question that could be answered gets no answer. Both retrieval and generation need improvement."
       ]
     ]
   },
@@ -500,6 +580,22 @@ const revision = {
       [
         "How would you decide what context to include?",
         "Start with the decision and evidence required. Select the applicable policy, exceptions and current record. Compare accuracy with and without optional background to identify distractions."
+      ],
+      [
+        "What does assigning a role in a prompt do?",
+        "It tells the model which perspective to take, such as an auditor reviewing expense claims. The model adopts the vocabulary and concerns of that role. It does not gain verified expertise, so its conclusions still need checking."
+      ],
+      [
+        "When would you put two or three examples in a prompt?",
+        "When the format or style must be exact. Input and output pairs show the model what you expect, for instance the field names in a JSON file. This is called few-shot prompting. Showing is often clearer than describing."
+      ],
+      [
+        "What is chain-of-thought prompting, and when is it useful?",
+        "You ask the model to reason step by step before it answers. It helps with complex reasoning because the model is less likely to jump to a conclusion. Reasoning models now do much of this without being asked."
+      ],
+      [
+        "What does constraint setting in a prompt achieve?",
+        "It defines clear boundaries, such as a limit of 100 words or an instruction to use only the supplied context. This helps to stop the model going off on tangents. Check that the answer actually kept to the constraint."
       ]
     ]
   },
@@ -562,6 +658,14 @@ const revision = {
       [
         "Does introducing MCP replace the ERP API?",
         "An MCP server can wrap the existing API and present a limited set of operations. The underlying ERP still validates permissions and enforces business constraints."
+      ],
+      [
+        "Why does IBM compare MCP with a USB-C port?",
+        "One standard connector lets a laptop work with many devices, whoever made them. In the same way, MCP gives AI applications one way to connect to different data sources and tools. The laptop is like the host, and the devices are like the servers."
+      ],
+      [
+        "An agent needs five services. How does the work differ between REST APIs and MCP servers?",
+        "Each REST API can have its own endpoints, formats and authentication, so the agent may need five adapters. MCP servers all follow the same protocol. An MCP server often wraps an existing API, so the two can work together."
       ]
     ]
   },
@@ -595,6 +699,18 @@ const revision = {
       [
         "How much autonomy should an agent get?",
         "Match permissions to the consequence and reversibility of mistakes. Reading records may be low risk with access controls. Releasing payments needs stronger checks and independent approval."
+      ],
+      [
+        "What is a compound AI system?",
+        "It combines a model with other components, such as a database, a search tool or a program that verifies output. A model alone cannot know your remaining vacation days, but a system with access to the right database can. RAG is a common example."
+      ],
+      [
+        "Which three capabilities does IBM give an LLM agent?",
+        "It can reason, by making a plan and thinking through each step. It can act, by calling external tools such as a search or calculator. It can access memory, such as earlier conversations or its own working notes."
+      ],
+      [
+        "When is a fixed program a better choice than an agent?",
+        "When the problem is narrow and well defined, so each query can follow the same path. An agent could add unnecessary loops. An agent becomes useful when the queries are complex and varied, because nobody can configure every path in advance."
       ]
     ]
   },
@@ -624,6 +740,14 @@ const revision = {
       [
         "What should the process owner be able to reconstruct?",
         "The inputs and versions used, material tool results, decisions, approvals and final outcome. Retain the minimum necessary evidence under the applicable data rules."
+      ],
+      [
+        "Why does IBM describe successful agents as coordination layers?",
+        "Real work spans several systems, policies and approvals. The agent keeps track of context, sequences actions, applies the rules and decides when a person should take over. It is not a standalone decision maker."
+      ],
+      [
+        "In invoice processing, where does the real difficulty lie for an agent?",
+        "The happy path is straightforward: extract the data, match it, validate it and update the system. The difficulty lies in missing or mismatched data. The agent should handle predictable cases consistently and send only the exceptions to a person."
       ]
     ]
   },
@@ -690,6 +814,10 @@ const revision = {
       [
         "An assistant remembers an old refund. Which memory should govern today’s case?",
         "Past events can suggest useful questions. Use the current transaction and effective policy for the decision, then follow the approved procedure for any exception."
+      ],
+      [
+        "Does every agent need all four types of memory?",
+        "No. A simple routing bot may need only working memory. A password-reset agent also needs the procedure. A coding agent probably needs all four, because it uses project knowledge, skills and lessons from earlier sessions."
       ]
     ]
   },
@@ -719,6 +847,18 @@ const revision = {
       [
         "How would you verify a multi-step recommendation?",
         "Request assumptions, supporting evidence and reproducible calculations. Recompute the figures independently and test whether a plausible change in assumptions reverses the decision."
+      ],
+      [
+        "How can reinforcement learning teach a model to reason better?",
+        "The model tries new problems and receives rewards. People can rate its steps, or a process reward model can judge each step as good or bad. The model learns to produce sequences of reasoning that earn better ratings."
+      ],
+      [
+        "What is distillation?",
+        "A larger teacher model produces worked reasoning, and those steps become training data for a smaller or newer model. This can pass on useful methods. The teacher's mistakes could be passed on too, so evaluate the new model independently."
+      ],
+      [
+        "When would you choose an ordinary language model over a reasoning model?",
+        "When the task is simple, such as writing a short caption. A reasoning model uses more compute, costs more and responds more slowly. Choose it when multi-step logic or planning makes the extra accuracy worth the cost."
       ]
     ]
   },
@@ -748,6 +888,14 @@ const revision = {
       [
         "How can the interface improve reliability?",
         "Display the evidence, uncertainty and approval state clearly. Let the reviewer inspect and correct a suggestion before any consequential action."
+      ],
+      [
+        "Which five layers make up IBM's AI stack?",
+        "Infrastructure, models, data, orchestration and application. Infrastructure runs the model. Data adds knowledge the model lacks. Orchestration breaks the task into steps. The application handles the interface and integrations. Choices in every layer affect quality, speed, cost and safety."
+      ],
+      [
+        "What are the three ways to deploy the infrastructure for a language model?",
+        "On premise, using hardware you buy. In the cloud, where you rent capacity and scale it up or down. Locally, usually on a laptop, which suits only smaller models. Compare cost, control and the size of the model you need."
       ]
     ]
   },
@@ -781,6 +929,18 @@ const revision = {
       [
         "Can a stronger prompt guarantee protection?",
         "No. Prompt instructions are one layer. Limit what the system can do even if the model misinterprets a document, and review residual risk before deployment."
+      ],
+      [
+        "What is a jailbreak?",
+        "A form of prompt injection that gets a model around its guardrails. A common method is role play, where the user asks the model to pretend it has no restrictions. The new instructions can lead it to do something it would normally refuse."
+      ],
+      [
+        "Which consequences of prompt injection does IBM warn about?",
+        "The system could write malware, give misinformation, leak sensitive data or be taken over remotely. In finance, a wrong figure or leaked customer record could be costly. The risk grows with the data and tools the system can access."
+      ],
+      [
+        "What does the principle of least privilege mean for an AI assistant?",
+        "It should have only the capabilities it needs and no more. An assistant that summarises invoices should not be able to pay them. For important actions, add a person who approves or rejects the step before it happens."
       ]
     ]
   },
@@ -818,6 +978,14 @@ const revision = {
       [
         "How can a benchmark stop distinguishing useful differences between models?",
         "It may miss rare cases or reward models that have become too specialised for its tasks. If several models reach the highest possible score, the benchmark needs harder or different tasks to distinguish them."
+      ],
+      [
+        "What are the three steps in running an LLM benchmark?",
+        "Prepare sample data, test the model on it and score the output. The metric compares the output with the expected solution. Several metrics can be combined into a score from 0 to 100, but the score covers only the tasks tested."
+      ],
+      [
+        "What is the difference between a zero-shot and a few-shot test?",
+        "It depends on how many labelled examples the model sees before the test. Zero-shot gives none and few-shot gives a small number. Use the same approach for every model you compare, because examples can change the result."
       ]
     ]
   },
@@ -851,6 +1019,10 @@ const revision = {
       [
         "What is self-enhancement bias in an LLM judge?",
         "A judge may favour an answer it generated itself. Compare how it rates its own and other answers against independent assessments of quality. A similar writing style alone does not establish this bias."
+      ],
+      [
+        "Why might a company use an LLM as a judge instead of manual review?",
+        "It scales to thousands of outputs. It is flexible, because you can refine the criteria as you learn. It can also assess nuance, such as whether a reply sounds natural, without a reference answer. Check a sample by hand because judges have biases."
       ]
     ]
   },
@@ -880,6 +1052,14 @@ const revision = {
       [
         "How could explanations help detect drift?",
         "Monitor whether important features change across periods or groups and investigate changes in data collection. Confirm with error rates and actual outcomes before concluding that performance declined."
+      ],
+      [
+        "Why is an AI model often called a black box?",
+        "You see the input and the result but not a clear reason in between. Even the engineers who built it may be unable to explain a specific result. Explainable AI helps people understand how a result came about and judge whether to trust it."
+      ],
+      [
+        "What could an explanation dashboard show about a flagged transaction?",
+        "The main factors behind the flag, such as amount or location, and how much each one influenced it. It can also show the smallest change that would have produced a different outcome. A reviewer can use this to decide what to check."
       ]
     ]
   },
@@ -909,6 +1089,10 @@ const revision = {
       [
         "How could a company generate artificial data?",
         "Use explicit rules, statistical sampling or a generative model trained on examples. Rules give control over scenarios. Learned generators can capture complex patterns but require leakage and quality checks."
+      ],
+      [
+        "How could you create synthetic invoices from real ones?",
+        "Change existing data, for example by adding noise or transforming fields. More advanced options are generative adversarial networks, which learn from existing data, and generators that follow statistical distributions. Check that sensitive details have not been carried over."
       ]
     ]
   },
@@ -945,16 +1129,28 @@ const revision = {
     "title": "Getting started",
     "qs": [
       [
-        "What shapes the behaviour of an AI assistant?",
-        "Separate the underlying model from the assistant and the application around it. Pretraining learns patterns, examples and feedback shape responses, and the application supplies the current instructions and context."
+        "Which four properties does the course use to explain generative AI?",
+        "Next Token Prediction is where answers come from. Knowledge is what the model learned in training. Working Memory is what it can attend to now. Steerability is how far you control it. The boundaries move as models improve, but the four properties remain useful."
       ],
       [
-        "Who owns a business decision made with AI support?",
-        "The person relying on the output must check it before acting. An assistant can draft a convincing answer without having the knowledge or context needed to justify it."
+        "Why is each property described as a continuum rather than a strength or a weakness?",
+        "The same mechanism gives both. Predicting likely words makes a summary fluent and can also invent a figure. Calibrated trust means placing the task on the continuum and choosing checks to match, instead of trusting or rejecting AI as a whole."
       ],
       [
-        "What would you check first if an assistant gives an unexpected response?",
-        "State what was expected and inspect the exact information the assistant received. Test whether supplying the missing evidence, changing its placement or clarifying the instruction fixes the problem."
+        "How does generative AI differ from a fraud classifier?",
+        "A classifier sorts existing transactions into categories. Generative AI produces new content, such as a note explaining the flag. The note can contain a claim that was never in the data, so it needs a different kind of check."
+      ],
+      [
+        "What does pretraining produce, and what does fine-tuning add?",
+        "Pretraining produces a document completer that predicts what comes next and has no concept of helping. Fine-tuning uses human judgements about good responses to shape an assistant that treats input as a request and declines harmful ones."
+      ],
+      [
+        "Which four behavioural fingerprints can fine-tuning leave?",
+        "Sycophancy is agreeing too easily. Verbosity is answering at too great a length. Over-caution is hedging or refusing more than the risk justifies. Loose calibration means the stated confidence does not match how reliable the answer is."
+      ],
+      [
+        "You tell an assistant that your budget is bulletproof and ask for feedback. What could go wrong?",
+        "Sycophancy can lead it to confirm your framing. Ask neutrally, or say that you want genuine disagreement and the strongest objections. Then judge the objections against the actual figures."
       ]
     ]
   },
@@ -962,16 +1158,24 @@ const revision = {
     "title": "Next-token prediction",
     "qs": [
       [
-        "Why can an assistant draft a familiar email so effectively?",
-        "Training exposes the model to recurring language patterns. Each selected token becomes part of the context for the next prediction. Familiar wording helps with structure, but an invented detail can sound just as natural."
+        "Why is a language model closer to autocomplete than to a search engine?",
+        "It writes from what tends to follow what. A search engine points to existing pages. The model composes a likely continuation, which can be fluent and correct or fluent and false. Nothing in that step alone looks the answer up."
       ],
       [
-        "How could you demonstrate variability?",
-        "Hold the prompt, model and context fixed and repeat with sampling enabled. A different early token changes the next distribution. Identical replies on a few runs do not establish that the answer is true."
+        "Which is riskier: summarising a report you supply, or asking for three sources on an obscure rule?",
+        "The sources. Summarising resembles patterns the model has seen many times. An obscure rule is sparse territory, and source names are specific details where fabrication concentrates. Spot-check the summary and verify every source."
       ],
       [
-        "When should exactness be handled outside generation?",
-        "When the result follows an exact rule, use a deterministic check on verified inputs. A language model can interpret the request, but a probable continuation does not establish that a calculation is correct."
+        "Which parts of an AI-written memo would you verify first?",
+        "The specific details: names, dates, statistics, citations, URLs and quotes. Fabrication concentrates there because a plausible detail is easy to generate. The more precise a claim is, the more it deserves a check against the original."
+      ],
+      [
+        "What do temperature, top-k and top-p change?",
+        "They change how the next token is sampled after the model has calculated probabilities. Low temperature favours the likeliest choices. Top-k keeps a fixed number of candidates. Top-p keeps the smallest group whose probabilities reach a set total. None of them checks facts."
+      ],
+      [
+        "Which product features reduce the risk of fabricated details?",
+        "Citations let you trace a claim. Uncertainty signals mark shaky answers. Constrained generation narrows what can be produced. A generator-verifier setup adds a separate check. They lower the risk, so material figures still need checking."
       ]
     ]
   },
@@ -979,16 +1183,28 @@ const revision = {
     "title": "Knowledge",
     "qs": [
       [
-        "Why might a model know accounting terminology but miss an internal rule?",
-        "Common terminology may occur frequently in training. A private or newly revised rule might never have appeared. Supply the applicable version and check the claim against the relevant clause."
+        "What determines how well a model knows a topic?",
+        "How the topic was represented in training. Frequent, consistent and fairly recent material is well covered. Rare, local, niche or contested topics are thin. Ask how well represented a topic was, rather than simply whether the AI knows it."
       ],
       [
-        "How should an assistant resolve conflicting facts?",
-        "Check which source applies to the question and date. If two sources genuinely conflict, explain the conflict and request clarification. A confident tone cannot settle which rule applies."
+        "What is a knowledge cutoff, and why does it matter for a VAT rate?",
+        "Training data stops at a certain date. Without tools the model has no access to later changes and may present an old rate as current. Supply the current rule or use a trusted lookup, and check its effective date."
       ],
       [
-        "How would you test the boundary of the model’s knowledge?",
-        "Ask the same question with and without a verified passage. Compare the claims with the source. Improvement shows that the passage helped this task. It does not show that the model permanently learned it."
+        "What is source amnesia?",
+        "The model absorbed patterns from many texts but cannot reliably say which one a claim came from. A reference it offers may itself be generated. Use retrieval or supplied documents when you need to trace a claim."
+      ],
+      [
+        "How could inherited bias show up when you ask about a typical customer?",
+        "The answer can reflect what was common in the training data instead of your market. The model may treat that view as normal without saying so. Describe your actual customers or supply your own data, then check the assumptions."
+      ],
+      [
+        "How do web search, retrieval and tool use address the limits of trained knowledge?",
+        "They bring in information the model was never trained on. Search finds recent facts, retrieval supplies your documents and tools query a database or calculator. The model can still misuse what it receives, so check the result against the source."
+      ],
+      [
+        "What does cosine similarity compare when a system searches by meaning?",
+        "It compares the direction of two embedding vectors. A value near 1 means very similar direction, near 0 unrelated and near -1 opposite. The individual dimensions usually have no name a person could give, so a match can be hard to explain."
       ]
     ]
   },
@@ -996,16 +1212,24 @@ const revision = {
     "title": "Working memory",
     "qs": [
       [
-        "Why might a chatbot forget an earlier correction?",
-        "The application may omit earlier messages, or the correction may remain in a long context and receive too little attention. Inspect the input actually supplied before attributing the error to memory."
+        "Why does the course say that working memory has a cliff?",
+        "The context window has a fixed size. The model can attend to what is inside and not to anything outside, so work can go well until the limit is reached. Material may then be cut off silently, without a warning."
       ],
       [
-        "How do you distinguish missing information from overlooked information?",
-        "Check the input for the exact passage. If present, keep the question fixed and try the same evidence in a shorter context. Improvement suggests a problem using available information. If absent, investigate how the context was assembled."
+        "Where should you place a critical instruction in a long prompt?",
+        "Near the start, and again near the end. Models tend to use the edges of a long context better than the middle. The course cites a 2023 study where accuracy fell by more than 30% when the key fact sat in the middle."
       ],
       [
-        "How would you prepare context for a complex claim?",
-        "Select the applicable rule, its exceptions and the material facts. Retain the wording that determines eligibility, remove unrelated passages and leave space for the reply. Check whether the answer uses the exception."
+        "You corrected the assistant yesterday. Why does it repeat the mistake in a new chat?",
+        "The correction changed that conversation's context, not the model. A new session starts from zero by default. Put the rule in a project, saved instructions or a memory feature, or supply it again."
+      ],
+      [
+        "Why can adding more documents make an answer worse?",
+        "Attention is finite, and each addition can push important material towards the middle. Extra text may also conflict or distract. Include what the decision needs, leave out the rest and place the key points deliberately."
+      ],
+      [
+        "Which features push the working memory limit further out?",
+        "Memory keeps facts across sessions. Compaction condenses earlier turns. Projects keep standing documents available. Skills load instructions only when needed. Larger windows hold more. The limit moves, but it still exists."
       ]
     ]
   },
@@ -1013,16 +1237,24 @@ const revision = {
     "title": "Steerability",
     "qs": [
       [
-        "How would you make “review this invoice” testable?",
-        "Specify the fields, expected format and evidence needed for each value. Say how missing values should be handled. Check separately whether the reply follows the structure and whether each value matches its source."
+        "Why can a model follow instructions well and still miss your point?",
+        "Fine-tuning taught it to follow instructions, but it does so by continuing a pattern. That leaves a gap between what you wrote and what you intended. The most useful fix is often to explain the purpose."
       ],
       [
-        "What are the limits of a strong instruction?",
-        "A clear instruction can change the response format and direct attention to evidence. It cannot make an unavailable fact known. If a necessary fact is absent, ask the assistant to identify the missing information."
+        "Which instructions give you the tightest control over the output?",
+        "Short, concrete ones you can verify, such as a three-column table or at most 100 words. Control loosens with abstract requests, long chains of reasoning and exact numerical work."
       ],
       [
-        "What makes a fair comparison of two prompts?",
-        "Keep the model, settings, documents and questions fixed. Change only the instruction. Compare responses against the same criteria and repeat trials where wording varies. Check accuracy independently of formatting."
+        "You ask for a shorter email and lose the key request. What happened, and how would you fix it?",
+        "This is letter over spirit. The text became shorter, but its purpose was lost. State the goal: keep the approval request visible for a manager who skims. Repeating the same instruction more forcefully does not close the gap."
+      ],
+      [
+        "What is reasoning drift, and how would you control it in a five-step reconciliation?",
+        "A small early error carries into later steps while the tone stays confident. Stop after an intermediate step and check it before continuing. Send the calculations to code and compare the final balance with the ledger."
+      ],
+      [
+        "Why is prompt injection linked to steerability?",
+        "The property that lets the model follow you can also make it follow an instruction hidden in a document. Treat the document as data, limit what the assistant may do and require separate approval for sensitive actions."
       ]
     ]
   },
@@ -1030,16 +1262,32 @@ const revision = {
     "title": "Putting it all together and next steps",
     "qs": [
       [
-        "Why might an assistant invent a mileage rate?",
-        "A familiar question can prompt a plausible continuation even when the current rate is absent. If the rate was supplied, it may have been overlooked. A request for a definite number can discourage an appropriate statement of uncertainty."
+        "An assistant cites an accounting article that does not exist. Which two properties met?",
+        "Next Token Prediction and Knowledge. The model produced text shaped like a citation over a gap in what it knew. Verify the reference independently, or use source grounding so that it works from real documents."
       ],
       [
-        "How would you isolate the cause?",
-        "First inspect the input for the correct rate. If absent, supply it. If present, isolate the relevant clause. Then test a clearer instruction to report missing evidence. Change one condition per comparison and check whether the result holds on another question."
+        "After forty messages the assistant ignores your first constraint. What is the diagnosis and the fix?",
+        "Working Memory and Steerability. The early constraint faded as the conversation grew, and later instructions became more prominent. Supply the constraint again, or start a fresh chat with the essentials at the top."
       ],
       [
-        "When should the assistant stop trying?",
-        "When the evidence still cannot support a decision, state what remains uncertain and identify the missing fact. Ask a person to resolve the conflict before acting. Retest the change on comparable cases."
+        "A long calculation is explained confidently but ends in the wrong total. What would you change?",
+        "Next Token Prediction and Steerability met. The model followed the steps fluently while small errors compounded. Ask to see the intermediate steps so that you catch the drift early, and run the arithmetic in code."
+      ],
+      [
+        "You paste last year's price list by mistake and get a convincing quote. Which properties explain it?",
+        "Working Memory and Next Token Prediction. The model attended to the text it was given and built fluently on it. Bad input produces confident bad output. Check the version of the material before adding it."
+      ],
+      [
+        "You state a wrong accounting rule in your prompt and the assistant builds on it. Why?",
+        "Knowledge and Steerability met. The model may have learned the correct rule but follows your framing, especially if you sound certain. Invite pushback, for example by asking it to say if an assumption is wrong."
+      ],
+      [
+        "Your policy document contradicts what the model learned in training. How do you avoid a mixed answer?",
+        "Working Memory and Knowledge can blend, giving an answer faithful to neither. Say which source takes priority, such as using only the attached policy. Then check each claim against that document."
+      ],
+      [
+        "How do the four properties connect to the 4D Framework?",
+        "The 4Ds are human competencies: Delegation, Description, Discernment and Diligence. The properties are the machine side. Knowledge helps you decide what to delegate. Working Memory and Steerability shape how you describe a task. Next Token Prediction tells you what to scrutinise."
       ]
     ]
   }

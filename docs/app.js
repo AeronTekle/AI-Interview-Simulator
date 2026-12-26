@@ -66,14 +66,34 @@ async function detect(){
   if(window.location?.protocol==='file:'&&available!=='unavailable')engine='device';
   indicator();
 }
-// The displayed case, model history and saved transcript use the same figures.
-const completeCases = Object.fromEntries(
-  ["I04-4", "I06-2", "I09-7", "I17-5", "I20-4", "I20-5", "I20-7", "I24-3"].map(code=>[code,sections.get(code).ask])
-);
-function visibleQuestion(q){
-  const scenario=completeCases[q.point];
-  if(!scenario)return q;
-  return {point:q.point,question:scenario};
+// Eight sections need exact figures. The facts are shown with the question so that
+// the candidate, the model and the saved transcript all use the same numbers.
+const caseFacts={
+  'I04-4':'A 16,000-token context window must hold 2,500 tokens of instructions and chat, 1,500 of tool output and 2,000 for the reply.',
+  'I06-2':'A refund requires an order under 30 whole days old and an item that was not a final sale.',
+  'I09-7':'In 50 questions, a RAG system retrieved the correct clause 40 times and used it correctly in 32 of those 40 cases.',
+  'I17-5':'A reasoning model costs €0.20 extra per case and reduces error probability by two percentage points. Each error costs €30.',
+  'I20-4':'Among 1,000 transactions, 10 are fraudulent. A model labels every transaction legitimate and reaches 99% accuracy.',
+  'I20-5':'Of 1,000 transactions, 20 are fraudulent. A model flags 50 and catches 15 frauds.',
+  'I20-7':'Model A scores 90% and model B scores 70% on the same accuracy benchmark.',
+  'I24-3':'A tool saves two minutes per invoice across 3,000 invoices a month. Checking takes 40 hours per month. Time costs €25 per hour.'
+};
+const figures=s=>new Set(s.match(/\d[\d.,]*\d|\d/g)||[]);
+function visibleQuestion(q,followUp=false){
+  const facts=caseFacts[q.point];
+  if(!facts)return q;
+  const complete={point:q.point,question:sections.get(q.point).ask};
+  if(!followUp)return complete;
+  // Keep the adaptive follow-up. Use the standard case only if its figures conflict.
+  const known=figures(facts),used=figures(q.question);
+  if([...used].some(n=>!known.has(n)))return complete;
+  if([...known].every(n=>used.has(n)))return q;
+  const question=facts+' '+q.question;
+  return question.length>420?complete:{point:q.point,question};
+}
+// Section codes mean nothing to a reader. Show the question they refer to.
+function readable(text){
+  return text.replace(/\b(?:K|A[1-6]|I\d\d)-\d+\b/g,code=>sections.has(code)?'“'+sections.get(code).ask+'”':code);
 }
 async function request(input){
   const job=input.focus?null:Interview.build(input);
@@ -95,13 +115,13 @@ async function request(input){
       const o=JSON.parse(raw);
       if(input.answers.length===2){
         if(![...Object.keys(Interview.labels),'example','comparison'].every(k=>typeof o?.[k]==='string'&&o[k].trim()))throw Error('format');
-        return o;
+        return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='string'?readable(v):v]));
       }
       const c=sections.get(o?.point);
       if(!c||typeof o.question!=='string'||!/^[^?]+\?$/.test(o.question)||
          (!input.answers.length&&o.point!==input.focus)||
          (input.answers.length&&(input.questions[0].point===o.point||![input.topic,courseCards[input.topic].related].includes(c.id))))throw Error('format');
-      return visibleQuestion({question:o.question,point:o.point});
+      return visibleQuestion({question:o.question,point:o.point},input.answers.length===1);
     }
   }
   return Interview.parse(input,JSON.parse(raw));
